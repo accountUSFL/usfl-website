@@ -1,0 +1,30 @@
+unit_number,vin,vendor,location,note
+386758,4V4NC9EH5NN289696,Penske,Las Vegas North,
+212643,3AKJHLDV2KSKK6625,Penske,Las Vegas North,
+386732,4VNC9EH9NN289670,Penske,Las Vegas North,"VIN on file is only 16 characters - likely 4V4NC9EH9NN289670 (verify)"
+323461,3HSDZTZR2KN717284,Penske,Las Vegas North,
+287913,3HSDZTZR7SN768487,Penske,Las Vegas North,
+435150,3HSDZTZR54SN306503,Penske,Las Vegas North,"VIN on file is 18 characters - likely 3HSDZTZR4SN306503 (verify)"
+551096,3AKJHLDV1RSUY9778,Penske,Las Vegas North,"From cab card; not yet in fleet tracker"
+386756,4V4NC9EH1NN289694,Penske,Las Vegas North,"From cab card; not yet in fleet tracker"
+344442,,,,Not on our Penske agreement
+341796,3AKJHLDV8LSLP5607,Penske,Las Vegas North,
+249276,3HSDZAPR7SN732970,IdealLease,Denver/Aurora,
+246993,3HSDZSZR0SN488811,IdealLease,Las Vegas,
+246863,3HSDZSZR9SN488810,IdealLease,Las Vegas,
+246798,3HSDZSZR2SN488809,IdealLease,Las Vegas,
+237669,3HCDWTZR0RL063914,IdealLease,Las Vegas,
+237678,3HCDWTZR2RL063915,IdealLease,Las Vegas,
+186322,3AKJHLDV1PSNU7496,Penske,Las Vegas North,"From cab card; not yet in fleet tracker"
+489550,3HSDZAPR6PN278251,Penske,Las Vegas North,
+424622,3HSDZAPR7PN468950,Penske,Las Vegas North,
+586263,3AKJHHDR7PSNS5826,Penske,6517-10,
+246826,3AKJHHDR3RSUN1811,Penske,Las Vegas North,
+587217,4V4NC9EH2RN329655,Penske,Las Vegas North,"VIN check digit does not validate - double-check for a typo"
+202975,3HSDZAPR3PN413833,IdealLease,Denver/Aurora,
+231808,3HSDZAPR1RN210250,IdealLease,Denver/Aurora,
+231810,3HSDZAPR5RN210249,IdealLease,Denver/Aurora,
+246223,3HSDZSZR8SN861688,IdealLease,Denver/Aurora,
+233630,3HSDZAPR3RN256338,IdealLease,Reno,
+243633,3HSDZSZR2RN770569,IdealLease,Reno,
+242138,3HSDZAPRXRN320133,IdealLease,Las Vegas,

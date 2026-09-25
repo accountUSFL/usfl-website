@@ -149,123 +149,9 @@
     <div class="tabs">
       <button class="tab-btn active" data-tab="txlog">Transaction Log</button>
       <button class="tab-btn" data-tab="maint">Maintenance</button>
-      <button class="tab-btn" data-tab="history">Charge History</button>
       <button class="tab-btn" data-tab="units">Units</button>
       <button class="tab-btn" data-tab="reports">Per-Unit Reports</button>
-      <button class="tab-btn" data-tab="entry">Log Weekly Charge</button>
       <button class="tab-btn" data-tab="vendorstmt">Vendor Statements</button>
-    </div>
-
-    <!-- LOG WEEKLY CHARGE -->
-    <div class="tab-panel" id="tab-entry">
-      <div class="card" style="margin-bottom:20px;">
-        <h2 style="font-size:1.1rem;color:var(--navy);margin-bottom:6px;">Batch upload rental agreements</h2>
-        <p class="muted" style="margin-bottom:14px;">Select all of this week's Penske PDFs at once (works for 1 or 90+ units). Each one gets parsed and matched to a unit automatically — review the table below and fix anything before saving. Units that don't match an existing unit number are flagged so you can add them first.</p>
-        <input type="file" id="pdfUpload" accept="application/pdf" multiple>
-        <div id="pdfStatus" class="muted" style="margin-top:10px;"></div>
-      </div>
-
-      <div class="card table-scroll" id="batchCard" style="display:none;margin-bottom:20px;">
-        <div class="section-row" style="margin-bottom:12px;">
-          <h2 style="font-size:1.1rem;">Review batch (<span id="batchCount">0</span> parsed)</h2>
-          <button class="btn btn-sm" id="saveBatchBtn" style="width:auto;">Save All Valid Rows</button>
-        </div>
-        <table id="batchTable">
-          <thead><tr>
-            <th>File</th><th>Unit</th><th>Week Start</th><th>Agreement #</th><th>Base ($)</th>
-            <th>Miles</th><th>Mileage $</th><th>Fees $</th><th>Tax $</th><th>Total $</th>
-            <th>Maint. Days</th><th>Status</th><th></th>
-          </tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-
-      <div class="card">
-        <h2 style="font-size:1.1rem;color:var(--navy);margin-bottom:6px;">Or log a single entry manually</h2>
-        <p class="muted" style="margin-bottom:18px;">Use this for one-off corrections or units without a PDF.</p>
-        <form id="chargeForm">
-          <div class="form-grid">
-            <div class="field"><label>Unit</label>
-              <select id="cUnit" required></select>
-            </div>
-            <div class="field"><label>Week Start Date</label>
-              <input type="date" id="cWeekStart" required>
-            </div>
-            <div class="field"><label>Agreement #</label>
-              <input type="text" id="cAgreement" placeholder="e.g. 15994669">
-            </div>
-            <div class="field"><label>Billing Period (weeks) <span class="muted">(1 = weekly, 4 ≈ monthly)</span></label>
-              <input type="number" step="0.25" id="cBillingWeeks" value="1">
-            </div>
-          </div>
-          <div class="form-grid">
-            <div class="field"><label>Base Charge Billed ($)</label>
-              <input type="number" step="0.01" id="cBase" value="0" required>
-            </div>
-            <div class="field"><label>Miles Driven</label>
-              <input type="number" step="1" id="cMiles" value="0" required>
-            </div>
-            <div class="field"><label>Mileage Charge Billed ($)</label>
-              <input type="number" step="0.01" id="cMileageCharge" value="0" required>
-            </div>
-          </div>
-          <div class="form-grid">
-            <div class="field"><label>Fees Billed ($)</label>
-              <input type="number" step="0.01" id="cEnvFee" value="35.00">
-            </div>
-            <div class="field"><label>Other Fees Billed ($)</label>
-              <input type="number" step="0.01" id="cOtherFees" value="0">
-            </div>
-            <div class="field"><label>Tax Billed ($)</label>
-              <input type="number" step="0.01" id="cTax" value="0">
-            </div>
-          </div>
-          <div class="form-grid">
-            <div class="field"><label>Daily Fee Rate ($/day) <span class="muted">(e.g. IdealLease's combined daily fees)</span></label>
-              <input type="number" step="0.01" id="cDailyFeeRate" value="0">
-            </div>
-            <div class="field"><label>Fee Days</label>
-              <input type="number" step="1" id="cFeeDays" value="0">
-            </div>
-          </div>
-          <div class="form-grid">
-            <div class="field"><label>Total Charged to Card ($)</label>
-              <input type="number" step="0.01" id="cTotal" value="0" required>
-            </div>
-            <div class="field"><label>Maintenance/PM Days Down</label>
-              <input type="number" step="0.5" id="cMaintDays" value="0">
-            </div>
-          </div>
-          <div class="field">
-            <label>Maintenance Notes (optional)</label>
-            <input type="text" id="cMaintNotes" placeholder="e.g. brake repair Mon-Tue">
-          </div>
-          <div class="field">
-            <label>Notes (optional)</label>
-            <input type="text" id="cNotes">
-          </div>
-          <div id="chargePreview" class="card" style="background:var(--panel);display:none;margin-top:8px;margin-bottom:16px;"></div>
-          <button class="btn btn-sm" type="submit" style="width:auto;">Save Entry</button>
-        </form>
-      </div>
-    </div>
-
-    <!-- HISTORY -->
-    <div class="tab-panel" id="tab-history">
-      <div class="section-row">
-        <h2>Charge History</h2>
-        <input type="text" id="hFilterUnit" list="unitFilterList" placeholder="Filter by unit #" style="padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;font-family:inherit;">
-      </div>
-      <div class="card table-scroll">
-        <table id="historyTable">
-          <thead><tr>
-            <th>Week</th><th>Unit</th><th>Agreement #</th><th>Actual Total</th>
-            <th>Expected Total</th><th>Difference</th><th>Status</th><th>Maint. Days</th>
-          </tr></thead>
-          <tbody></tbody>
-        </table>
-        <div class="empty-state" id="historyEmpty" style="display:none;">No charges logged yet.</div>
-      </div>
     </div>
 
     <!-- UNITS -->
@@ -351,7 +237,7 @@
           <div class="modal-section-title" style="margin-top:0;">Transactions (rewrites &amp; payments)</div>
           <div class="table-scroll" style="max-height:280px;overflow-y:auto;">
             <table id="unitDetailTxTable">
-              <thead><tr><th>Date</th><th>Type</th><th>Location</th><th>Amount</th><th>Notes</th><th>Card</th></tr></thead>
+              <thead><tr><th>Date</th><th>Type</th><th>Location</th><th>Rental Start</th><th>Rental End</th><th>Amount</th><th>Notes</th><th>Card</th></tr></thead>
               <tbody></tbody>
             </table>
           </div>
@@ -504,6 +390,10 @@
             <div class="field" id="txqWeekAnyField" style="display:none;"><label>Payment Date</label><input type="date" id="txqWeekAny"></div>
           </div>
           <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));">
+            <div class="field"><label>Rental Start (Pick-Up) <span class="muted">(optional)</span></label><input type="date" id="txqRentalStart"></div>
+            <div class="field"><label>Rental End (Drop-Off) <span class="muted">(optional)</span></label><input type="date" id="txqRentalEnd"></div>
+          </div>
+          <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));">
             <div class="field"><label>Miles Driven This Week <span class="muted">(for the overcharge check)</span></label><input type="number" step="1" id="txqMiles" placeholder="2850"></div>
           </div>
           <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
@@ -553,7 +443,7 @@
       <div class="card table-scroll">
         <table id="txTable">
           <thead><tr>
-            <th>Date</th><th>Unit</th><th>Type</th><th>Location</th><th>Amount</th><th>Notes</th>
+            <th>Date</th><th>Unit</th><th>Type</th><th>Location</th><th>Rental Start</th><th>Rental End</th><th>Amount</th><th>Notes</th>
             <th>Card</th><th></th>
           </tr></thead>
           <tbody></tbody>
@@ -752,8 +642,6 @@ async function loadAll(){
   await loadMaintenance();
   await loadVendorStatements();
   renderUnitsTable();
-  renderUnitSelect();
-  renderHistory();
   renderReports();
   renderStats();
   renderTransactions();
@@ -880,6 +768,7 @@ function openUnitDetailModal(unit){
   txRows.forEach(t=>{
     const tr = document.createElement('tr');
     tr.innerHTML = `<td>${t.payment_date||'—'}</td><td>${t.unit_type||'—'}</td><td>${t.unit_location||'—'}</td>
+      <td>${t.rental_start_date||'—'}</td><td>${t.rental_end_date||'—'}</td>
       <td>${fmt(t.amount)}</td><td>${t.notes||'—'}</td>
       <td>${t.card_type?`${t.card_type} `:''}${t.card_last4?'••'+t.card_last4:''}${!t.card_type&&!t.card_last4?'—':''}</td>`;
     txTbody.appendChild(tr);
@@ -1039,7 +928,6 @@ $('unitForm').addEventListener('submit', async (e)=>{
   closeUnitModal();
   await loadUnits();
   renderUnitsTable();
-  renderUnitSelect();
   renderPmDueWidget();
 });
 
@@ -1136,7 +1024,6 @@ function renderUnitsTable(){
       if(error){ alert('Error deleting: ' + error.message); return; }
       await loadUnits();
       renderUnitsTable();
-      renderUnitSelect();
       renderPmDueWidget();
     });
   });
@@ -1173,105 +1060,6 @@ $('pmDueToggle').addEventListener('click', ()=>{
   list.style.display = open ? 'none' : 'block';
   $('pmDueChevron').textContent = open ? '▾' : '▴';
 });
-
-function renderUnitSelect(){
-  const sel = $('cUnit');
-  sel.innerHTML = '<option value="">Select a unit...</option>';
-  UNITS.forEach(u=>{
-    const opt = document.createElement('option');
-    opt.value = u.id;
-    opt.textContent = u.vendor ? `${u.unit_number} ${shortVendor(u.vendor)}` : u.unit_number;
-    sel.appendChild(opt);
-  });
-}
-
-// ---------- CHARGE ENTRY ----------
-function livePreview(){
-  const unit = UNITS.find(u=>u.id === $('cUnit').value);
-  const preview = $('chargePreview');
-  if(!unit){ preview.style.display='none'; return; }
-  const charge = {
-    maintenance_days: $('cMaintDays').value,
-    miles_driven: $('cMiles').value,
-    actual_base_charge: $('cBase').value,
-    actual_mileage_charge: $('cMileageCharge').value,
-    actual_environmental_fee: $('cEnvFee').value,
-    actual_other_fees: $('cOtherFees').value,
-    billing_weeks: $('cBillingWeeks').value,
-    daily_fee_rate: $('cDailyFeeRate').value,
-    fee_days: $('cFeeDays').value
-  };
-  const r = computeExpected(unit, charge);
-  preview.style.display = 'block';
-  preview.innerHTML = `<strong>Expected subtotal: ${fmt(r.expectedSubtotal)}</strong> (base ${fmt(r.expectedBase)} + mileage ${fmt(r.expectedMileage)} + fees ${fmt(r.expectedEnv)} + daily fees ${fmt(r.expectedDailyFees)})
-    &nbsp;|&nbsp; Actual subtotal: ${fmt(r.actualSubtotal)}
-    &nbsp;|&nbsp; <span style="color:${r.flagged?'#b5341c':'#1a8a5a'};font-weight:700;">Difference: ${r.diff>=0?'+':''}${fmt(r.diff)} ${r.flagged?'⚠ FLAGGED':'✓ OK'}</span>`;
-}
-['cUnit','cMaintDays','cMiles','cBase','cMileageCharge','cEnvFee','cOtherFees','cBillingWeeks','cDailyFeeRate','cFeeDays'].forEach(id=>{
-  $(id).addEventListener('input', livePreview);
-  $(id).addEventListener('change', livePreview);
-});
-
-$('chargeForm').addEventListener('submit', async (e)=>{
-  e.preventDefault();
-  const { data:{ user } } = await sb.auth.getUser();
-  const payload = {
-    unit_id: $('cUnit').value,
-    week_start_date: $('cWeekStart').value,
-    agreement_number: $('cAgreement').value.trim(),
-    actual_base_charge: Number($('cBase').value)||0,
-    miles_driven: Number($('cMiles').value)||0,
-    actual_mileage_charge: Number($('cMileageCharge').value)||0,
-    actual_environmental_fee: Number($('cEnvFee').value)||0,
-    actual_other_fees: Number($('cOtherFees').value)||0,
-    actual_tax: Number($('cTax').value)||0,
-    actual_total_charged: Number($('cTotal').value)||0,
-    maintenance_days: Number($('cMaintDays').value)||0,
-    maintenance_notes: $('cMaintNotes').value.trim(),
-    notes: $('cNotes').value.trim(),
-    billing_weeks: Number($('cBillingWeeks').value)||1,
-    daily_fee_rate: Number($('cDailyFeeRate').value)||0,
-    fee_days: Number($('cFeeDays').value)||0,
-    created_by: user ? user.id : null
-  };
-  if(!payload.unit_id){ alert('Please select a unit.'); return; }
-  const { error } = await sb.from('equipment_weekly_charges').insert(payload);
-  if(error){ alert('Error saving entry: ' + error.message); return; }
-  $('chargeForm').reset();
-  $('chargePreview').style.display='none';
-  await loadCharges();
-  renderHistory();
-  renderReports();
-  renderStats();
-  alert('Entry saved.');
-});
-
-// ---------- HISTORY ----------
-function renderHistory(){
-  const tbody = document.querySelector('#historyTable tbody');
-  tbody.innerHTML = '';
-  const unitFilter = $('hFilterUnit').value.trim().toLowerCase();
-  const rows = CHARGES.filter(c=>{
-    if(!unitFilter) return true;
-    const unit = UNITS.find(u=>u.id === c.unit_id);
-    return unit && unit.unit_number.toLowerCase().includes(unitFilter);
-  });
-  $('historyEmpty').style.display = rows.length ? 'none' : 'block';
-  rows.forEach(c=>{
-    const unit = UNITS.find(u=>u.id === c.unit_id);
-    const r = computeExpected(unit, c);
-    if(!r) return;
-    const tr = document.createElement('tr');
-    if(r.flagged) tr.classList.add('flagged');
-    tr.innerHTML = `<td>${c.week_start_date}</td><td>${unit?unit.unit_number:'—'}</td><td>${c.agreement_number||'—'}</td>
-      <td>${fmt(c.actual_total_charged)}</td><td>${fmt(r.expectedSubtotal)}</td>
-      <td>${r.diff>=0?'+':''}${fmt(r.diff)}</td>
-      <td><span class="pill ${r.flagged?'pill-bad':'pill-ok'}">${r.flagged?'Flagged':'OK'}</span></td>
-      <td>${c.maintenance_days}</td>`;
-    tbody.appendChild(tr);
-  });
-}
-$('hFilterUnit').addEventListener('input', renderHistory);
 
 // ---------- REPORTS ----------
 function renderReports(){
@@ -1363,9 +1151,7 @@ function renderStats(){
   `;
 }
 
-// ---------- PDF BATCH UPLOAD & PARSING ----------
-let BATCH_ROWS = [];
-
+// ---------- PDF TEXT EXTRACTION (shared with Maintenance's batch upload) ----------
 async function extractPdfText(file){
   const buf = await file.arrayBuffer();
   const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
@@ -1377,171 +1163,6 @@ async function extractPdfText(file){
   }
   return text;
 }
-
-function toISODate(mmddyy){
-  // Penske dates come as MM/DD/YY -> assume 20YY
-  const m = mmddyy.match(/(\d{2})\/(\d{2})\/(\d{2})/);
-  if(!m) return '';
-  const [, mm, dd, yy] = m;
-  return `20${yy}-${mm}-${dd}`;
-}
-
-function parsePenskeText(text){
-  const clean = text.replace(/\s+/g,' ');
-  const result = { unit_number:'', agreement_number:'', week_start_date:'', base:0, miles:0, mileageCharge:0, envFee:0, tax:0, total:0, found:{} };
-
-  let m;
-  if(m = clean.match(/Unit\s*#\s*:?\s*(\d+)/i)){ result.unit_number = m[1]; result.found.unit_number = true; }
-  if(m = clean.match(/Rental Agreement\s*#\s*:\s*(\d+)/i)){ result.agreement_number = m[1]; result.found.agreement_number = true; }
-  if(m = clean.match(/Pick Up Date:?\s*(\d{2}\/\d{2}\/\d{2})/i)){ result.week_start_date = toISODate(m[1]); result.found.week_start_date = true; }
-  else if(m = clean.match(/Bill Start Date:?\s*(\d{2}\/\d{2}\/\d{2})/i)){ result.week_start_date = toISODate(m[1]); result.found.week_start_date = true; }
-
-  // Base weekly charge: first "1 Week $X.XX $Y.YY" not preceded by "environmental fee"
-  const weekLineMatches = [...clean.matchAll(/(environmental fee\s*)?1\s+Week\s*(?:@)?\s*\$?([\d,]+\.\d{2})\s*\$?([\d,]+\.\d{2})?/gi)];
-  for(const wm of weekLineMatches){
-    const isEnv = !!wm[1];
-    const charge = parseFloat((wm[3]||wm[2]).replace(/,/g,''));
-    if(isEnv){ result.envFee = charge; result.found.envFee = true; }
-    else if(!result.found.base){ result.base = charge; result.found.base = true; }
-  }
-
-  // Mileage line: "4,000 Miles $0.0400 $160.00"
-  if(m = clean.match(/([\d,]+)\s+Miles\s+\$?([\d.]+)\s+\$?([\d,]+\.\d{2})/i)){
-    result.miles = parseFloat(m[1].replace(/,/g,''));
-    result.mileageCharge = parseFloat(m[3].replace(/,/g,''));
-    result.found.miles = true;
-  }
-
-  // Tax: any "... TAX $XX.XX" line
-  if(m = clean.match(/TAX\s+\$?([\d,]+\.\d{2})/i)){ result.tax = parseFloat(m[1].replace(/,/g,'')); result.found.tax = true; }
-
-  // Total due
-  if(m = clean.match(/TOTAL DUE:?\s*\$?([\d,]+\.\d{2})/i)){ result.total = parseFloat(m[1].replace(/,/g,'')); result.found.total = true; }
-
-  return result;
-}
-
-$('pdfUpload').addEventListener('change', async (e)=>{
-  const files = Array.from(e.target.files || []);
-  if(!files.length) return;
-  if(typeof pdfjsLib === 'undefined'){
-    $('pdfStatus').textContent = 'PDF reader failed to load (network/CDN issue) — try refreshing the page, or use manual entry below.';
-    e.target.value = '';
-    return;
-  }
-  $('pdfStatus').textContent = `Parsing ${files.length} file(s)...`;
-  BATCH_ROWS = [];
-  for(const file of files){
-    try{
-      const text = await extractPdfText(file);
-      const parsed = parsePenskeText(text);
-      const matchedUnit = UNITS.find(u=>u.unit_number === parsed.unit_number);
-      BATCH_ROWS.push({
-        fileName: file.name,
-        unit_number: parsed.unit_number,
-        unit_id: matchedUnit ? matchedUnit.id : '',
-        week_start_date: parsed.week_start_date,
-        agreement_number: parsed.agreement_number,
-        base: parsed.base,
-        miles: parsed.miles,
-        mileageCharge: parsed.mileageCharge,
-        envFee: parsed.envFee,
-        tax: parsed.tax,
-        total: parsed.total,
-        maintenance_days: 0,
-        error: matchedUnit ? '' : (parsed.unit_number ? `Unit ${parsed.unit_number} not found — add it first or select manually` : 'Could not read unit number from PDF')
-      });
-    }catch(err){
-      BATCH_ROWS.push({ fileName:file.name, error:'Failed to read PDF: '+err.message, unit_id:'' });
-    }
-  }
-  $('pdfStatus').textContent = `Parsed ${files.length} file(s). Review below before saving.`;
-  renderBatchTable();
-});
-
-function renderBatchTable(){
-  const card = $('batchCard');
-  const tbody = document.querySelector('#batchTable tbody');
-  tbody.innerHTML = '';
-  $('batchCount').textContent = BATCH_ROWS.length;
-  card.style.display = BATCH_ROWS.length ? 'block' : 'none';
-
-  BATCH_ROWS.forEach((row, idx)=>{
-    const tr = document.createElement('tr');
-    const unitOptions = UNITS.map(u=>`<option value="${u.id}" ${u.id===row.unit_id?'selected':''}>${u.unit_number}</option>`).join('');
-    tr.innerHTML = `
-      <td class="muted">${row.fileName}</td>
-      <td><select data-idx="${idx}" data-field="unit_id" style="min-width:100px;"><option value="">— select —</option>${unitOptions}</select></td>
-      <td><input type="date" data-idx="${idx}" data-field="week_start_date" value="${row.week_start_date||''}" style="width:130px;"></td>
-      <td><input type="text" data-idx="${idx}" data-field="agreement_number" value="${row.agreement_number||''}" style="width:100px;"></td>
-      <td><input type="number" step="0.01" data-idx="${idx}" data-field="base" value="${row.base||0}" style="width:80px;"></td>
-      <td><input type="number" step="1" data-idx="${idx}" data-field="miles" value="${row.miles||0}" style="width:80px;"></td>
-      <td><input type="number" step="0.01" data-idx="${idx}" data-field="mileageCharge" value="${row.mileageCharge||0}" style="width:80px;"></td>
-      <td><input type="number" step="0.01" data-idx="${idx}" data-field="envFee" value="${row.envFee||0}" style="width:80px;"></td>
-      <td><input type="number" step="0.01" data-idx="${idx}" data-field="tax" value="${row.tax||0}" style="width:80px;"></td>
-      <td><input type="number" step="0.01" data-idx="${idx}" data-field="total" value="${row.total||0}" style="width:90px;"></td>
-      <td><input type="number" step="0.5" data-idx="${idx}" data-field="maintenance_days" value="${row.maintenance_days||0}" style="width:70px;"></td>
-      <td>${row.error ? `<span class="pill pill-bad">${row.error}</span>` : '<span class="pill pill-ok">Ready</span>'}</td>
-      <td><button class="btn btn-sm btn-outline" data-remove="${idx}" style="width:auto;height:30px;padding:0 10px;font-size:.75rem;">Remove</button></td>
-    `;
-    tbody.appendChild(tr);
-  });
-
-  tbody.querySelectorAll('[data-remove]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      BATCH_ROWS.splice(Number(btn.dataset.remove), 1);
-      renderBatchTable();
-    });
-  });
-
-  tbody.querySelectorAll('input, select').forEach(el=>{
-    el.addEventListener('change', (e)=>{
-      const idx = Number(e.target.dataset.idx);
-      const field = e.target.dataset.field;
-      BATCH_ROWS[idx][field] = field === 'week_start_date' || field === 'agreement_number' || field === 'unit_id'
-        ? e.target.value : Number(e.target.value)||0;
-      if(field === 'unit_id'){
-        BATCH_ROWS[idx].error = e.target.value ? '' : 'No unit selected';
-        renderBatchTable();
-      }
-    });
-  });
-}
-
-$('saveBatchBtn').addEventListener('click', async ()=>{
-  const { data:{ user } } = await sb.auth.getUser();
-  const validRows = BATCH_ROWS.filter(r=>r.unit_id && r.week_start_date);
-  if(!validRows.length){ alert('No valid rows to save — each row needs a matched unit and a week start date.'); return; }
-  const payloads = validRows.map(r=>({
-    unit_id: r.unit_id,
-    week_start_date: r.week_start_date,
-    agreement_number: r.agreement_number || '',
-    actual_base_charge: r.base || 0,
-    miles_driven: r.miles || 0,
-    actual_mileage_charge: r.mileageCharge || 0,
-    actual_environmental_fee: r.envFee || 0,
-    actual_other_fees: 0,
-    actual_tax: r.tax || 0,
-    actual_total_charged: r.total || 0,
-    maintenance_days: r.maintenance_days || 0,
-    created_by: user ? user.id : null
-  }));
-  $('saveBatchBtn').disabled = true;
-  $('saveBatchBtn').textContent = 'Saving...';
-  const { error } = await sb.from('equipment_weekly_charges').insert(payloads);
-  $('saveBatchBtn').disabled = false;
-  $('saveBatchBtn').textContent = 'Save All Valid Rows';
-  if(error){ alert('Error saving batch: ' + error.message); return; }
-  alert(`Saved ${payloads.length} entries.`);
-  BATCH_ROWS = [];
-  renderBatchTable();
-  $('pdfUpload').value = '';
-  $('pdfStatus').textContent = '';
-  await loadCharges();
-  renderHistory();
-  renderReports();
-  renderStats();
-});
 
 // ---------- TRANSACTION LOG ----------
 const todayISO = () => new Date().toISOString().slice(0,10);
@@ -1669,6 +1290,22 @@ function updateTxqWeekFieldMode(){
 }
 $('txqLocation').addEventListener('input', updateTxqWeekFieldMode);
 updateTxqWeekFieldMode();
+
+// Convenience: default the rental start/end dates from the selected week —
+// pickup on the Friday selected, drop-off/settlement the following Friday —
+// but only fill them in if the user hasn't already typed something in.
+function addDaysISO(iso, days){
+  const d = new Date(iso + 'T00:00:00');
+  d.setDate(d.getDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+function autofillRentalDatesFromWeek(weekStart){
+  if(!weekStart) return;
+  if(!$('txqRentalStart').value) $('txqRentalStart').value = weekStart;
+  if(!$('txqRentalEnd').value) $('txqRentalEnd').value = addDaysISO(weekStart, 7);
+}
+$('txqWeek').addEventListener('change', ()=> autofillRentalDatesFromWeek($('txqWeek').value));
+$('txqWeekAny').addEventListener('change', ()=> autofillRentalDatesFromWeek($('txqWeekAny').value));
 
 let TXQ_AUTOFILLED_FOR = null; // unit number the Type/Location fields currently reflect
 
@@ -1823,6 +1460,8 @@ $('txQuickForm').addEventListener('submit', async (e)=>{
   const weekStart = isPenske ? $('txqWeek').value : $('txqWeekAny').value;
   const dueAmount = $('txqDue').value === '' ? null : Number($('txqDue').value);
   const milesDriven = $('txqMiles').value === '' ? null : Number($('txqMiles').value);
+  const rentalStart = $('txqRentalStart').value || null;
+  const rentalEnd = $('txqRentalEnd').value || null;
   const notes = $('txqNotes').value.trim();
   const isSplit = $('txqSplitToggle').checked;
 
@@ -1846,6 +1485,8 @@ $('txQuickForm').addEventListener('submit', async (e)=>{
       unit_type: unitType,
       unit_location: location,
       payment_date: weekStart,
+      rental_start_date: rentalStart,
+      rental_end_date: rentalEnd,
       amount: r.amount,
       miles_driven: i === 0 ? milesDriven : null,
       notes: notes ? `Weekly Charge (card ${i+1} of ${splitRows.length}) — ${notes}` : `Weekly Charge (card ${i+1} of ${splitRows.length})`,
@@ -1859,6 +1500,8 @@ $('txQuickForm').addEventListener('submit', async (e)=>{
       unit_type: unitType,
       unit_location: location,
       payment_date: weekStart,
+      rental_start_date: rentalStart,
+      rental_end_date: rentalEnd,
       amount: dueAmount,
       miles_driven: milesDriven,
       notes: notes ? `Weekly Charge — ${notes}` : 'Weekly Charge',
@@ -1874,8 +1517,8 @@ $('txQuickForm').addEventListener('submit', async (e)=>{
   btn.disabled = false; btn.textContent = 'Save Week';
   if(error){ alert('Error saving: ' + error.message); return; }
 
-  // Fast re-entry for the next unit — keep card fields and the Friday week
-  // dropdown, they tend to repeat during a call.
+  // Fast re-entry for the next unit — keep card fields, the Friday week
+  // dropdown, and the rental start/end dates, they tend to repeat during a call.
   TXQ_AUTOFILLED_FOR = null;
   $('txqUnit').value = '';
   $('txqType').value = '';
@@ -1925,6 +1568,8 @@ function renderTransactions(){
         <td><input type="text" data-f="unit_number" value="${t.unit_number||''}" style="width:80px;"></td>
         <td><input type="text" data-f="unit_type" value="${t.unit_type||''}" style="width:90px;"></td>
         <td><input type="text" data-f="unit_location" value="${t.unit_location||''}" list="txLocationList" style="width:120px;"></td>
+        <td><input type="date" data-f="rental_start_date" value="${t.rental_start_date||''}" style="width:130px;"></td>
+        <td><input type="date" data-f="rental_end_date" value="${t.rental_end_date||''}" style="width:130px;"></td>
         <td><input type="number" step="0.01" data-f="amount" value="${t.amount||0}" style="width:90px;"></td>
         <td><input type="text" data-f="notes" value="${(t.notes||'').replace(/"/g,'&quot;')}" style="width:150px;"></td>
         <td>
@@ -1937,6 +1582,7 @@ function renderTransactions(){
         </td>`;
     } else {
       tr.innerHTML = `<td>${t.payment_date}</td><td><strong>${t.unit_number}</strong></td><td>${t.unit_type||'—'}</td><td>${t.unit_location||'—'}</td>
+        <td>${t.rental_start_date||'—'}</td><td>${t.rental_end_date||'—'}</td>
         <td>${fmt(t.amount)}</td><td>${t.notes||'—'}</td>
         <td>${t.card_type?`${t.card_type} `:''}${t.card_last4?'••'+t.card_last4:''}${!t.card_type&&!t.card_last4?'—':''}</td>
         <td style="white-space:nowrap;">
@@ -1962,6 +1608,8 @@ function renderTransactions(){
         unit_number: get('unit_number').trim(),
         unit_type: get('unit_type').trim() || null,
         unit_location: get('unit_location').trim() || null,
+        rental_start_date: get('rental_start_date') || null,
+        rental_end_date: get('rental_end_date') || null,
         amount: Number(get('amount'))||0,
         notes: get('notes').trim() || null,
         card_last4: get('card_last4').trim() || null,
@@ -2174,7 +1822,6 @@ $('saveUnitBatchBtn').addEventListener('click', async ()=>{
   $('unitUploadStatus').textContent = '';
   await loadUnits();
   renderUnitsTable();
-  renderUnitSelect();
   renderPmDueWidget();
 });
 
