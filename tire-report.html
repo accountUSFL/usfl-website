@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Tire Inspection Report | US Freight Logistics LLC</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<style>
+  :root{
+    --navy:#0d1b3d; --navy2:#132a5e; --red:#e8462c; --ink:#12172a;
+    --slate:#565f75; --muted:#8890a0; --paper:#f8fafc; --panel:#eef1f6;
+    --line:rgba(15,23,42,.08); --green:#1a8a5a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',ui-sans-serif,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px;}
+
+  header.topnav{background:var(--navy);padding:18px 0;}
+  header.topnav .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-weight:700;font-size:1rem;}
+  .brand img{height:36px;}
+  #logoutBtn{display:none;background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff;padding:8px 18px;border-radius:10px;font-weight:700;font-size:.85rem;cursor:pointer;}
+  #logoutBtn:hover{background:rgba(255,255,255,.1);}
+
+  /* PIN SCREEN */
+  #pinScreen{min-height:calc(100vh - 76px);display:flex;align-items:center;justify-content:center;padding:40px 20px;}
+  .login-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 48px rgba(15,23,42,.08);padding:40px 36px;max-width:380px;width:100%;}
+  .login-card h1{font-size:1.4rem;color:var(--navy);margin-bottom:6px;}
+  .login-card p{color:var(--slate);font-size:.9rem;margin-bottom:24px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:.82rem;font-weight:700;color:var(--navy);margin-bottom:6px;}
+  .field input,.field select,.field textarea{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:.95rem;font-family:inherit;background:#fff;}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--navy);}
+  .field textarea{resize:vertical;min-height:70px;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 22px;border-radius:10px;font-weight:700;font-size:.9rem;border:none;cursor:pointer;background:var(--navy);color:#fff;transition:background .2s;}
+  .btn:hover{background:var(--navy2);}
+  .btn:disabled{opacity:.6;cursor:not-allowed;}
+  .btn-full{width:100%;}
+  .btn-sm{height:36px;padding:0 14px;font-size:.82rem;}
+  .btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--navy);}
+  .btn-outline:hover{background:var(--panel);}
+  .btn-red{background:var(--red);}
+  .btn-red:hover{background:#c93a24;}
+  .btn-green{background:var(--green);}
+  .btn-green:hover{background:#157a4e;}
+  .err-msg{background:#fef2f0;border:1px solid rgba(232,70,44,.3);color:#b5341c;font-size:.82rem;padding:10px 14px;border-radius:8px;margin-bottom:16px;display:none;}
+  .ok-msg{background:#e9f7f0;border:1px solid rgba(26,138,90,.3);color:#157a4e;font-size:.82rem;padding:10px 14px;border-radius:8px;margin-bottom:16px;display:none;}
+
+  /* APP */
+  #app{display:none;padding:28px 0 80px;}
+  .tabs{display:flex;gap:8px;margin-bottom:28px;border-bottom:1px solid var(--line);}
+  .tab-btn{background:none;border:none;padding:12px 18px;font-weight:700;font-size:.9rem;color:var(--slate);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px;}
+  .tab-btn.active{color:var(--navy);border-bottom-color:var(--red);}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  /* ENTRY FORM */
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px;}
+  .card-title{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+  .form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:4px;}
+
+  /* AXLE SECTION */
+  .axle-block{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden;}
+  .axle-header{background:var(--navy);color:#fff;padding:10px 16px;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:8px;}
+  .axle-header .axle-sub{opacity:.7;font-weight:400;text-transform:none;letter-spacing:0;}
+  .tire-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:1px solid var(--line);}
+  .tire-cell{padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .tire-cell:last-child{border-right:none;}
+  .tire-label{font-size:.75rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+  .tire-label .pos-badge{background:var(--navy);color:#fff;font-size:.65rem;padding:2px 7px;border-radius:999px;}
+  .tire-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .tire-fields .full{grid-column:1/-1;}
+  .tf-label{font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:3px;}
+  .tf-input{width:100%;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;font-size:.88rem;font-family:inherit;background:#fff;}
+  .tf-input:focus{outline:none;border-color:var(--navy);}
+  .tf-input.cond-good{border-color:var(--green);background:#f0faf5;}
+  .tf-input.cond-monitor{border-color:#d4a017;background:#fffbf0;}
+  .tf-input.cond-replace{border-color:var(--red);background:#fef2f0;}
+
+  /* REPORT */
+  .report-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;}
+  .report-header h2{font-size:1.2rem;color:var(--navy);}
+  .week-nav{display:flex;align-items:center;gap:10px;}
+  .week-nav button{background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:.88rem;}
+  .week-nav button:hover{border-color:var(--navy);}
+  .week-label{font-size:.9rem;font-weight:700;color:var(--navy);min-width:180px;text-align:center;}
+
+  .report-unit{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:20px;overflow:hidden;}
+  .report-unit-header{background:var(--panel);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);}
+  .report-unit-header .unit-name{font-weight:700;font-size:1rem;color:var(--navy);}
+  .report-unit-header .unit-meta{font-size:.8rem;color:var(--slate);}
+  .report-table{width:100%;border-collapse:collapse;font-size:.83rem;}
+  .report-table th{padding:9px 14px;text-align:left;color:var(--slate);font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;border-bottom:2px solid var(--line);white-space:nowrap;}
+  .report-table td{padding:9px 14px;border-bottom:1px solid var(--line);}
+  .report-table tr:last-child td{border-bottom:none;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:700;}
+  .pill-good{background:#e9f7f0;color:var(--green);}
+  .pill-monitor{background:#fef6e0;color:#a3720c;}
+  .pill-replace{background:#fce9e5;color:var(--red);}
+  .empty-state{text-align:center;padding:48px 20px;color:var(--muted);}
+  .empty-state .icon{font-size:2.4rem;margin-bottom:12px;}
+
+  /* PRINT */
+  @media print {
+    header.topnav, .tabs, .report-header .btn, .week-nav, #logoutBtn { display:none!important; }
+    body{background:#fff;}
+    #app{padding:0;}
+    .tab-panel{display:block!important;}
+    #tabEntry{display:none!important;}
+    .print-title{display:block!important;}
+    .report-unit{page-break-inside:avoid;}
+  }
+  .print-title{display:none;text-align:center;margin-bottom:24px;}
+  .print-title h1{font-size:1.4rem;color:var(--navy);}
+  .print-title p{color:var(--slate);font-size:.9rem;}
+
+  @media(max-width:600px){
+    .tire-grid{grid-template-columns:1fr 1fr;}
+    .tire-cell{border-right:none;}
+    .tire-cell:nth-child(odd){border-right:1px solid var(--line);}
+  }
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <img src="Logo.png" alt="USFL">
+      Tire Inspection
+    </a>
+    <button id="logoutBtn" onclick="logout()">Sign Out</button>
+  </div>
+</header>
+
+<!-- PIN SCREEN -->
+<div id="pinScreen">
+  <div class="login-card">
+    <h1>Tire Report</h1>
+    <p>Enter your access PIN to continue.</p>
+    <div class="err-msg" id="pinErr">Incorrect PIN. Try again.</div>
+    <form id="pinForm">
+      <div class="field">
+        <label>Technician Name</label>
+        <input type="text" id="techName" placeholder="Your name" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label>Access PIN</label>
+        <input type="password" id="pinInput" placeholder="••••" maxlength="10" inputmode="numeric" required>
+      </div>
+      <button class="btn btn-full" type="submit" id="pinBtn">Enter</button>
+    </form>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="wrap">
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tabEntry',this)">Log Inspection</button>
+      <button class="tab-btn" onclick="switchTab('tabReport',this)">Weekly Report</button>
+    </div>
+
+    <!-- ===== LOG INSPECTION TAB ===== -->
+    <div id="tabEntry" class="tab-panel active">
+
+      <div class="card">
+        <div class="card-title">Unit Information</div>
+        <div class="form-row">
+          <div class="field" style="margin:0">
+            <label>Unit Type</label>
+            <select id="unitType" onchange="renderTireForm()">
+              <option value="truck">Truck (Tractor)</option>
+              <option value="trailer">Trailer</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0">
+            <label>Unit #</label>
+            <input type="text" id="unitNumber" placeholder="e.g. T-101" list="unitSuggestions">
+            <datalist id="unitSuggestions"></datalist>
+          </div>
+          <div class="field" style="margin:0">
+            <label>Inspection Date</label>
+            <input type="date" id="inspDate">
+          </div>
+          <div class="field" style="margin:0">
+            <label>Mileage / Odometer</label>
+            <input type="text" id="unitMileage" placeholder="optional">
+          </div>
+        </div>
+      </div>
+
+      <div id="tireFormContainer"></div>
+
+      <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:4px;">
+        <button class="btn btn-outline btn-sm" onclick="clearForm()">Clear</button>
+        <button class="btn btn-green" onclick="submitReport()">Submit Report</button>
+      </div>
+
+      <div class="err-msg" id="submitErr" style="margin-top:14px;"></div>
+      <div class="ok-msg" id="submitOk" style="margin-top:14px;"></div>
+
+    </div>
+
+    <!-- ===== WEEKLY REPORT TAB ===== -->
+    <div id="tabReport" class="tab-panel">
+
+      <div class="print-title">
+        <h1>US Freight Logistics LLC — Weekly Tire Inspection Report</h1>
+        <p id="printWeekLabel"></p>
+      </div>
+
+      <div class="report-header">
+        <h2>Weekly Tire Report</h2>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <div class="week-nav">
+            <button onclick="shiftWeek(-1)">&#8249;</button>
+            <span class="week-label" id="weekLabel">—</span>
+            <button onclick="shiftWeek(1)">&#8250;</button>
+          </div>
+          <button class="btn btn-sm btn-outline" onclick="window.print()">Print / PDF</button>
+        </div>
+      </div>
+
+      <div id="reportContainer"><div class="empty-state"><div class="icon">🔍</div>Loading...</div></div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://zddpivuekcxkltmdvksk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_0GDzLGv4vzmat_vxv1lScQ_DT4wtsLa";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const TIRE_PIN = "2024"; // change this to your preferred PIN
+
+// ── Tire position definitions ──────────────────────────────────────────────
+const TRUCK_AXLES = [
+  { label:"Steer Axle", sub:"Front", tires:[
+    {pos:"LF", label:"Left Front Steer"},
+    {pos:"RF", label:"Right Front Steer"},
+  ]},
+  { label:"Drive Axle 1", sub:"Rear – Forward", tires:[
+    {pos:"LFO", label:"Left Outer"},
+    {pos:"LFI", label:"Left Inner"},
+    {pos:"RFI", label:"Right Inner"},
+    {pos:"RFO", label:"Right Outer"},
+  ]},
+  { label:"Drive Axle 2", sub:"Rear – Back", tires:[
+    {pos:"LRO", label:"Left Outer"},
+    {pos:"LRI", label:"Left Inner"},
+    {pos:"RRI", label:"Right Inner"},
+    {pos:"RRO", label:"Right Outer"},
+  ]},
+];
+
+const TRAILER_AXLES = [
+  { label:"Trailer Axle 1", sub:"Forward", tires:[
+    {pos:"LFO", label:"Left Outer"},
+    {pos:"LFI", label:"Left Inner"},
+    {pos:"RFI", label:"Right Inner"},
+    {pos:"RFO", label:"Right Outer"},
+  ]},
+  { label:"Trailer Axle 2", sub:"Rear", tires:[
+    {pos:"LRO", label:"Left Outer"},
+    {pos:"LRI", label:"Left Inner"},
+    {pos:"RRI", label:"Right Inner"},
+    {pos:"RRO", label:"Right Outer"},
+  ]},
+];
+
+// ── Auth ───────────────────────────────────────────────────────────────────
+let currentTech = '';
+
+function $(id){ return document.getElementById(id); }
+
+$('pinForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('techName').value.trim();
+  const pin  = $('pinInput').value.trim();
+  if(!name){ $('techName').focus(); return; }
+  if(pin !== TIRE_PIN){
+    $('pinErr').style.display='block';
+    $('pinInput').value='';
+    return;
+  }
+  currentTech = name;
+  sessionStorage.setItem('tireTech', name);
+  $('pinScreen').style.display='none';
+  $('app').style.display='block';
+  $('logoutBtn').style.display='block';
+  initApp();
+});
+
+function logout(){
+  sessionStorage.removeItem('tireTech');
+  location.reload();
+}
+
+// ── Init ───────────────────────────────────────────────────────────────────
+async function initApp(){
+  // Set today's date
+  $('inspDate').value = new Date().toISOString().slice(0,10);
+  renderTireForm();
+  loadUnitSuggestions();
+  initWeek();
+  loadReport();
+}
+
+async function loadUnitSuggestions(){
+  try {
+    const {data} = await sb.from('equipment_units').select('unit_number, unit_type').order('unit_number');
+    if(!data) return;
+    const dl = $('unitSuggestions');
+    dl.innerHTML = '';
+    data.forEach(u => {
+      const opt = document.createElement('option');
+      opt.value = u.unit_number;
+      opt.label = u.unit_type ? `${u.unit_number} (${u.unit_type})` : u.unit_number;
+      dl.appendChild(opt);
+    });
+    // Auto-select type when user picks a unit
+    $('unitNumber').addEventListener('change', () => {
+      const val = $('unitNumber').value.trim();
+      const match = data.find(u => u.unit_number.toLowerCase() === val.toLowerCase());
+      if(match && match.unit_type){
+        const t = match.unit_type.toLowerCase();
+        if(t.includes('trailer')) $('unitType').value = 'trailer';
+        else $('unitType').value = 'truck';
+        renderTireForm();
+      }
+    });
+  } catch(err){ /* non-critical */ }
+}
+
+// ── Tire Form ──────────────────────────────────────────────────────────────
+function renderTireForm(){
+  const type = $('unitType').value;
+  const axles = type === 'trailer' ? TRAILER_AXLES : TRUCK_AXLES;
+  const container = $('tireFormContainer');
+  container.innerHTML = axles.map(axle => `
+    <div class="axle-block">
+      <div class="axle-header">
+        ${axle.label}
+        <span class="axle-sub">— ${axle.sub} &nbsp;·&nbsp; ${axle.tires.length} tires</span>
+      </div>
+      <div class="tire-grid">
+        ${axle.tires.map(t => `
+          <div class="tire-cell">
+            <div class="tire-label">
+              <span class="pos-badge">${t.pos}</span>
+              ${t.label}
+            </div>
+            <div class="tire-fields">
+              <div>
+                <div class="tf-label">Tread Depth (32nds)</div>
+                <input class="tf-input" type="number" min="0" max="32" step="1"
+                  id="td_${t.pos}" placeholder="e.g. 10" inputmode="decimal">
+              </div>
+              <div>
+                <div class="tf-label">PSI</div>
+                <input class="tf-input" type="number" min="0" max="200" step="1"
+                  id="psi_${t.pos}" placeholder="e.g. 100" inputmode="decimal">
+              </div>
+              <div class="full">
+                <div class="tf-label">Condition</div>
+                <select class="tf-input" id="cond_${t.pos}"
+                  onchange="updateCondColor(this,'${t.pos}')">
+                  <option value="">— Select —</option>
+                  <option value="Good">Good</option>
+                  <option value="Monitor">Monitor</option>
+                  <option value="Replace">Replace</option>
+                </select>
+              </div>
+              <div class="full">
+                <div class="tf-label">Notes</div>
+                <input class="tf-input" type="text" id="note_${t.pos}" placeholder="optional">
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateCondColor(sel, pos){
+  sel.className = 'tf-input';
+  if(sel.value === 'Good')    sel.classList.add('cond-good');
+  if(sel.value === 'Monitor') sel.classList.add('cond-monitor');
+  if(sel.value === 'Replace') sel.classList.add('cond-replace');
+}
+
+function getAllTirePositions(){
+  const type = $('unitType').value;
+  const axles = type === 'trailer' ? TRAILER_AXLES : TRUCK_AXLES;
+  return axles.flatMap(a => a.tires);
+}
+
+function collectTireData(){
+  return getAllTirePositions().map(t => ({
+    pos:   t.pos,
+    label: t.label,
+    tread: $('td_'  +t.pos)?.value || '',
+    psi:   $('psi_' +t.pos)?.value || '',
+    cond:  $('cond_'+t.pos)?.value || '',
+    note:  $('note_'+t.pos)?.value || '',
+  }));
+}
+
+function clearForm(){
+  $('unitNumber').value = '';
+  $('unitMileage').value = '';
+  $('inspDate').value = new Date().toISOString().slice(0,10);
+  renderTireForm();
+  $('submitErr').style.display='none';
+  $('submitOk').style.display='none';
+}
+
+// ── Submit ─────────────────────────────────────────────────────────────────
+async function submitReport(){
+  const unit = $('unitNumber').value.trim();
+  const date = $('inspDate').value;
+  const type = $('unitType').value;
+  const mileage = $('unitMileage').value.trim();
+
+  $('submitErr').style.display='none';
+  $('submitOk').style.display='none';
+
+  if(!unit){ showErr('Please enter a unit number.'); return; }
+  if(!date){ showErr('Please select an inspection date.'); return; }
+
+  const tires = collectTireData();
+  const filled = tires.filter(t => t.tread || t.psi || t.cond);
+  if(filled.length === 0){ showErr('Please fill in at least one tire reading.'); return; }
+
+  const btn = document.querySelector('#tabEntry .btn-green');
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
+
+  try {
+    const {error} = await sb.from('equipment_tire_reports').insert({
+      report_date:    date,
+      unit_number:    unit,
+      unit_type:      type,
+      mileage:        mileage || null,
+      submitted_by:   currentTech,
+      tires:          tires,
+    });
+    if(error) throw error;
+    $('submitOk').textContent = `Report saved for ${unit} on ${formatDate(date)}.`;
+    $('submitOk').style.display='block';
+    clearForm();
+  } catch(err){
+    showErr('Error saving: ' + (err.message || err));
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Submit Report';
+  }
+}
+
+function showErr(msg){
+  $('submitErr').textContent = msg;
+  $('submitErr').style.display='block';
+}
+
+// ── Weekly Report ──────────────────────────────────────────────────────────
+let currentWeekStart = null;
+
+function initWeek(){
+  const now = new Date();
+  // Week starts Monday
+  const day = now.getDay(); // 0=Sun
+  const diff = (day === 0 ? -6 : 1 - day);
+  const mon = new Date(now);
+  mon.setDate(now.getDate() + diff);
+  mon.setHours(0,0,0,0);
+  currentWeekStart = mon;
+  updateWeekLabel();
+}
+
+function weekEnd(start){
+  const e = new Date(start);
+  e.setDate(e.getDate() + 6);
+  return e;
+}
+
+function updateWeekLabel(){
+  const s = currentWeekStart;
+  const e = weekEnd(s);
+  const lbl = `${formatDate(s)} – ${formatDate(e)}`;
+  $('weekLabel').textContent = lbl;
+  $('printWeekLabel').textContent = `Week of ${lbl}`;
+}
+
+function shiftWeek(dir){
+  currentWeekStart.setDate(currentWeekStart.getDate() + dir*7);
+  updateWeekLabel();
+  loadReport();
+}
+
+async function loadReport(){
+  const container = $('reportContainer');
+  container.innerHTML = '<div class="empty-state"><div class="icon">⏳</div>Loading…</div>';
+
+  const s = currentWeekStart.toISOString().slice(0,10);
+  const e = weekEnd(currentWeekStart).toISOString().slice(0,10);
+
+  try {
+    const {data, error} = await sb
+      .from('equipment_tire_reports')
+      .select('*')
+      .gte('report_date', s)
+      .lte('report_date', e)
+      .order('report_date', {ascending:true})
+      .order('unit_number', {ascending:true});
+
+    if(error) throw error;
+    if(!data || data.length === 0){
+      container.innerHTML = '<div class="empty-state"><div class="icon">📋</div><strong>No inspections found</strong><br>No reports submitted for this week.</div>';
+      return;
+    }
+    renderReport(data);
+  } catch(err){
+    container.innerHTML = `<div class="empty-state" style="color:var(--red);">Error loading report: ${err.message}</div>`;
+  }
+}
+
+function renderReport(rows){
+  const container = $('reportContainer');
+
+  // Summary bar
+  const totalTires = rows.reduce((n,r) => n + (r.tires?.length||0), 0);
+  const allTires = rows.flatMap(r => r.tires||[]);
+  const replaceCount = allTires.filter(t => t.cond === 'Replace').length;
+  const monitorCount = allTires.filter(t => t.cond === 'Monitor').length;
+
+  let html = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px;">
+      <div class="card" style="margin:0;padding:16px 20px;">
+        <div style="font-size:1.5rem;font-weight:800;color:var(--navy);">${rows.length}</div>
+        <div style="font-size:.78rem;color:var(--slate);font-weight:600;">Units Inspected</div>
+      </div>
+      <div class="card" style="margin:0;padding:16px 20px;">
+        <div style="font-size:1.5rem;font-weight:800;color:var(--navy);">${totalTires}</div>
+        <div style="font-size:.78rem;color:var(--slate);font-weight:600;">Total Tires Logged</div>
+      </div>
+      <div class="card" style="margin:0;padding:16px 20px;">
+        <div style="font-size:1.5rem;font-weight:800;color:var(--red);">${replaceCount}</div>
+        <div style="font-size:.78rem;color:var(--slate);font-weight:600;">Need Replacement</div>
+      </div>
+      <div class="card" style="margin:0;padding:16px 20px;">
+        <div style="font-size:1.5rem;font-weight:800;color:#a3720c;">${monitorCount}</div>
+        <div style="font-size:.78rem;color:var(--slate);font-weight:600;">Monitor</div>
+      </div>
+    </div>
+  `;
+
+  rows.forEach(row => {
+    const tires = row.tires || [];
+    html += `
+      <div class="report-unit">
+        <div class="report-unit-header">
+          <div>
+            <span class="unit-name">Unit ${row.unit_number}</span>
+            <span style="margin-left:10px;font-size:.78rem;background:var(--navy);color:#fff;padding:2px 8px;border-radius:999px;">${row.unit_type==='trailer'?'Trailer':'Truck'}</span>
+          </div>
+          <div class="unit-meta">
+            ${formatDate(row.report_date)} &nbsp;·&nbsp;
+            By: ${row.submitted_by || '—'}
+            ${row.mileage ? ' &nbsp;·&nbsp; ' + Number(row.mileage).toLocaleString() + ' mi' : ''}
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Position</th>
+                <th>Tread (32nds)</th>
+                <th>PSI</th>
+                <th>Condition</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${tires.map(t => `
+                <tr>
+                  <td><strong>${t.pos}</strong> <span style="color:var(--muted);font-size:.8em;">${t.label||''}</span></td>
+                  <td>${t.tread ? t.tread + '/32"' : '<span style="color:var(--muted)">—</span>'}</td>
+                  <td>${t.psi ? t.psi + ' psi' : '<span style="color:var(--muted)">—</span>'}</td>
+                  <td>${condPill(t.cond)}</td>
+                  <td style="color:var(--slate);font-size:.82em;">${t.note || '—'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+function condPill(cond){
+  if(!cond) return '<span style="color:var(--muted)">—</span>';
+  const cls = cond==='Good'?'pill-good':cond==='Monitor'?'pill-monitor':'pill-replace';
+  return `<span class="pill ${cls}">${cond}</span>`;
+}
+
+// ── Helpers ────────────────────────────────────────────────────────────────
+function formatDate(d){
+  if(!d) return '—';
+  const dt = typeof d === 'string' ? new Date(d + 'T00:00:00') : d;
+  return dt.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+}
+
+function switchTab(id, btn){
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  $(id).classList.add('active');
+  btn.classList.add('active');
+  if(id === 'tabReport') loadReport();
+}
+
+// ── Auto-login if session saved ────────────────────────────────────────────
+const saved = sessionStorage.getItem('tireTech');
+if(saved){
+  currentTech = saved;
+  $('pinScreen').style.display = 'none';
+  $('app').style.display = 'block';
+  $('logoutBtn').style.display = 'block';
+  initApp();
+}
+</script>
+</body>
+</html>
