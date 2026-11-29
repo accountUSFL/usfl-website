@@ -56,23 +56,26 @@
   .tab-panel.active{display:block;}
 
   /* ENTRY FORM */
-  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px;}
-  .card-title{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
-  .form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:4px;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin-bottom:16px;}
+  .card-title{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:4px;}
+  .field label{display:block;font-size:.8rem;font-weight:700;color:var(--navy);margin-bottom:5px;}
+  .field input,.field select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;-webkit-appearance:none;appearance:none;}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--navy);}
 
   /* AXLE SECTION */
-  .axle-block{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden;}
-  .axle-header{background:var(--navy);color:#fff;padding:10px 16px;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:8px;}
-  .axle-header .axle-sub{opacity:.7;font-weight:400;text-transform:none;letter-spacing:0;}
-  .tire-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:1px solid var(--line);}
-  .tire-cell{padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
-  .tire-cell:last-child{border-right:none;}
-  .tire-label{font-size:.75rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
-  .tire-label .pos-badge{background:var(--navy);color:#fff;font-size:.65rem;padding:2px 7px;border-radius:999px;}
-  .tire-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  .tire-fields .full{grid-column:1/-1;}
-  .tf-label{font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:3px;}
-  .tf-input{width:100%;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;font-size:.88rem;font-family:inherit;background:#fff;}
+  .axle-block{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden;}
+  .axle-header{background:var(--navy);color:#fff;padding:10px 14px;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .axle-header .axle-sub{opacity:.7;font-weight:400;text-transform:none;letter-spacing:0;font-size:.78rem;}
+  .tire-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);}
+  .tire-cell{padding:12px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .tire-cell:nth-child(even){border-right:none;}
+  .tire-label{font-size:.72rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.03em;margin-bottom:10px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+  .tire-label .pos-badge{background:var(--navy);color:#fff;font-size:.65rem;padding:2px 7px;border-radius:999px;flex-shrink:0;}
+  .tire-fields{display:flex;flex-direction:column;gap:8px;}
+  .tire-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .tf-label{font-size:.7rem;font-weight:700;color:var(--muted);margin-bottom:3px;white-space:nowrap;}
+  .tf-input{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;font-size:1rem;font-family:inherit;background:#fff;-webkit-appearance:none;appearance:none;}
   .tf-input:focus{outline:none;border-color:var(--navy);}
   .tf-input.cond-good{border-color:var(--green);background:#f0faf5;}
   .tf-input.cond-monitor{border-color:#d4a017;background:#fffbf0;}
@@ -127,13 +130,12 @@
   .photo-thumb img{width:100%;height:100%;object-fit:cover;}
   .photo-thumb .remove-photo{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.55);color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;}
 
-  @media(max-width:520px){
-    .tire-grid{grid-template-columns:1fr!important;}
-    .tire-cell{border-right:none!important;}
+  @media(max-width:480px){
+    .wrap{padding:0 12px;}
+    .card{padding:14px 12px;}
+    .tire-cell{padding:10px 10px;}
     .form-row{grid-template-columns:1fr 1fr;}
-  }
-  @media(max-width:380px){
-    .form-row{grid-template-columns:1fr;}
+    .btn{font-size:.85rem;padding:0 16px;}
   }
 </style>
 </head>
@@ -355,17 +357,19 @@ function renderTireForm(){
               ${t.label}
             </div>
             <div class="tire-fields">
-              <div>
-                <div class="tf-label">Tread (32nds)</div>
-                <input class="tf-input" type="number" min="0" max="32" step="1"
-                  id="td_${t.pos}" placeholder="e.g. 10" inputmode="decimal">
+              <div class="tire-row">
+                <div>
+                  <div class="tf-label">Tread (32nds)</div>
+                  <input class="tf-input" type="number" min="0" max="32" step="1"
+                    id="td_${t.pos}" placeholder="10" inputmode="decimal">
+                </div>
+                <div>
+                  <div class="tf-label">PSI</div>
+                  <input class="tf-input" type="number" min="0" max="200" step="1"
+                    id="psi_${t.pos}" placeholder="100" inputmode="decimal">
+                </div>
               </div>
               <div>
-                <div class="tf-label">PSI</div>
-                <input class="tf-input" type="number" min="0" max="200" step="1"
-                  id="psi_${t.pos}" placeholder="e.g. 100" inputmode="decimal">
-              </div>
-              <div class="full">
                 <div class="tf-label">Condition</div>
                 <select class="tf-input" id="cond_${t.pos}"
                   onchange="updateCondColor(this,'${t.pos}')">
@@ -375,7 +379,7 @@ function renderTireForm(){
                   <option value="Replace">Replace</option>
                 </select>
               </div>
-              <div class="full">
+              <div>
                 <div class="tf-label">Notes</div>
                 <input class="tf-input" type="text" id="note_${t.pos}" placeholder="optional">
               </div>
