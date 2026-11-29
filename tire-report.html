@@ -115,10 +115,25 @@
   .print-title h1{font-size:1.4rem;color:var(--navy);}
   .print-title p{color:var(--slate);font-size:.9rem;}
 
-  @media(max-width:600px){
-    .tire-grid{grid-template-columns:1fr 1fr;}
-    .tire-cell{border-right:none;}
-    .tire-cell:nth-child(odd){border-right:1px solid var(--line);}
+  /* PHOTO UPLOAD */
+  .photo-upload-area{border:2px dashed var(--line);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:border-color .2s;background:#fff;}
+  .photo-upload-area:hover{border-color:var(--navy);}
+  .photo-upload-area input{display:none;}
+  .photo-upload-area .upload-icon{font-size:2rem;margin-bottom:8px;}
+  .photo-upload-area p{color:var(--slate);font-size:.88rem;}
+  .photo-upload-area strong{color:var(--navy);}
+  .photo-previews{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px;margin-top:14px;}
+  .photo-thumb{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid var(--line);}
+  .photo-thumb img{width:100%;height:100%;object-fit:cover;}
+  .photo-thumb .remove-photo{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.55);color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;}
+
+  @media(max-width:520px){
+    .tire-grid{grid-template-columns:1fr!important;}
+    .tire-cell{border-right:none!important;}
+    .form-row{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:380px){
+    .form-row{grid-template-columns:1fr;}
   }
 </style>
 </head>
@@ -193,9 +208,20 @@
 
       <div id="tireFormContainer"></div>
 
+      <!-- PHOTO UPLOAD -->
+      <div class="card">
+        <div class="card-title">📷 Photos <span style="font-size:.8rem;font-weight:400;color:var(--muted);">optional</span></div>
+        <div class="photo-upload-area" onclick="$('photoInput').click()">
+          <input type="file" id="photoInput" accept="image/*" multiple capture="environment" onchange="handlePhotoSelect(event)">
+          <div class="upload-icon">📸</div>
+          <p><strong>Tap to add photos</strong><br>Take a photo or choose from gallery</p>
+        </div>
+        <div class="photo-previews" id="photoPreviews"></div>
+      </div>
+
       <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:4px;">
         <button class="btn btn-outline btn-sm" onclick="clearForm()">Clear</button>
-        <button class="btn btn-green" onclick="submitReport()">Submit Report</button>
+        <button class="btn btn-green" id="submitBtn" onclick="submitReport()">Submit Report</button>
       </div>
 
       <div class="err-msg" id="submitErr" style="margin-top:14px;"></div>
@@ -330,7 +356,7 @@ function renderTireForm(){
             </div>
             <div class="tire-fields">
               <div>
-                <div class="tf-label">Tread Depth (32nds)</div>
+                <div class="tf-label">Tread (32nds)</div>
                 <input class="tf-input" type="number" min="0" max="32" step="1"
                   id="td_${t.pos}" placeholder="e.g. 10" inputmode="decimal">
               </div>
@@ -385,10 +411,61 @@ function collectTireData(){
   }));
 }
 
+// ── Photos ─────────────────────────────────────────────────────────────────
+let selectedPhotos = [];
+
+function handlePhotoSelect(e){
+  const files = Array.from(e.target.files || []);
+  files.forEach(f => {
+    if(selectedPhotos.length >= 10) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      selectedPhotos.push({file: f, dataUrl: ev.target.result});
+      renderPhotoThumbs();
+    };
+    reader.readAsDataURL(f);
+  });
+  e.target.value = '';
+}
+
+function renderPhotoThumbs(){
+  const container = $('photoPreviews');
+  container.innerHTML = selectedPhotos.map((p,i) => `
+    <div class="photo-thumb">
+      <img src="${p.dataUrl}" alt="photo ${i+1}">
+      <button class="remove-photo" onclick="removePhoto(${i})">✕</button>
+    </div>
+  `).join('');
+}
+
+function removePhoto(i){
+  selectedPhotos.splice(i, 1);
+  renderPhotoThumbs();
+}
+
+async function uploadPhotos(unit, date){
+  const urls = [];
+  for(let i = 0; i < selectedPhotos.length; i++){
+    const p = selectedPhotos[i];
+    const ext = p.file.name.split('.').pop() || 'jpg';
+    const path = `${date}/${unit}/${Date.now()}_${i}.${ext}`;
+    const {data, error} = await sb.storage
+      .from('tire-report-photos')
+      .upload(path, p.file, {contentType: p.file.type, upsert: true});
+    if(!error){
+      const {data: pub} = sb.storage.from('tire-report-photos').getPublicUrl(path);
+      urls.push(pub.publicUrl);
+    }
+  }
+  return urls;
+}
+
 function clearForm(){
   $('unitNumber').value = '';
   $('unitMileage').value = '';
   $('inspDate').value = new Date().toISOString().slice(0,10);
+  selectedPhotos = [];
+  renderPhotoThumbs();
   renderTireForm();
   $('submitErr').style.display='none';
   $('submitOk').style.display='none';
@@ -411,11 +488,18 @@ async function submitReport(){
   const filled = tires.filter(t => t.tread || t.psi || t.cond);
   if(filled.length === 0){ showErr('Please fill in at least one tire reading.'); return; }
 
-  const btn = document.querySelector('#tabEntry .btn-green');
+  const btn = $('submitBtn');
   btn.disabled = true;
   btn.textContent = 'Saving…';
 
   try {
+    // Upload photos first
+    let photoUrls = [];
+    if(selectedPhotos.length > 0){
+      btn.textContent = 'Uploading photos…';
+      photoUrls = await uploadPhotos(unit, date);
+    }
+
     const {error} = await sb.from('equipment_tire_reports').insert({
       report_date:    date,
       unit_number:    unit,
@@ -423,6 +507,7 @@ async function submitReport(){
       mileage:        mileage || null,
       submitted_by:   currentTech,
       tires:          tires,
+      photo_urls:     photoUrls.length ? photoUrls : null,
     });
     if(error) throw error;
     $('submitOk').textContent = `Report saved for ${unit} on ${formatDate(date)}.`;
@@ -572,6 +657,14 @@ function renderReport(rows){
             </tbody>
           </table>
         </div>
+        ${row.photo_urls && row.photo_urls.length ? `
+          <div style="padding:14px 18px;border-top:1px solid var(--line);">
+            <div style="font-size:.75rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;">Photos (${row.photo_urls.length})</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              ${row.photo_urls.map(url => `<a href="${url}" target="_blank"><img src="${url}" style="height:80px;width:80px;object-fit:cover;border-radius:8px;border:1px solid var(--line);"></a>`).join('')}
+            </div>
+          </div>
+        ` : ''}
       </div>
     `;
   });
