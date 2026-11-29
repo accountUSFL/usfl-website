@@ -178,8 +178,7 @@
           </div>
           <div class="field" style="margin:0">
             <label>Unit #</label>
-            <input type="text" id="unitNumber" placeholder="e.g. T-101" list="unitSuggestions">
-            <datalist id="unitSuggestions"></datalist>
+            <input type="text" id="unitNumber" placeholder="e.g. T-101" autocomplete="off">
           </div>
           <div class="field" style="margin:0">
             <label>Inspection Date</label>
@@ -306,36 +305,10 @@ async function initApp(){
   // Set today's date
   $('inspDate').value = new Date().toISOString().slice(0,10);
   renderTireForm();
-  loadUnitSuggestions();
   initWeek();
   loadReport();
 }
 
-async function loadUnitSuggestions(){
-  try {
-    const {data} = await sb.from('equipment_units').select('unit_number, unit_type').order('unit_number');
-    if(!data) return;
-    const dl = $('unitSuggestions');
-    dl.innerHTML = '';
-    data.forEach(u => {
-      const opt = document.createElement('option');
-      opt.value = u.unit_number;
-      opt.label = u.unit_type ? `${u.unit_number} (${u.unit_type})` : u.unit_number;
-      dl.appendChild(opt);
-    });
-    // Auto-select type when user picks a unit
-    $('unitNumber').addEventListener('change', () => {
-      const val = $('unitNumber').value.trim();
-      const match = data.find(u => u.unit_number.toLowerCase() === val.toLowerCase());
-      if(match && match.unit_type){
-        const t = match.unit_type.toLowerCase();
-        if(t.includes('trailer')) $('unitType').value = 'trailer';
-        else $('unitType').value = 'truck';
-        renderTireForm();
-      }
-    });
-  } catch(err){ /* non-critical */ }
-}
 
 // ── Tire Form ──────────────────────────────────────────────────────────────
 function renderTireForm(){
