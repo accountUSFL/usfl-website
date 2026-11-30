@@ -23,19 +23,16 @@
   #logoutBtn{display:none;background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff;padding:8px 18px;border-radius:10px;font-weight:700;font-size:.85rem;cursor:pointer;}
   #logoutBtn:hover{background:rgba(255,255,255,.1);}
 
-  /* PIN */
+  /* PIN SCREEN */
   #pinScreen{min-height:calc(100vh - 76px);display:flex;align-items:center;justify-content:center;padding:40px 20px;}
   .login-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 48px rgba(15,23,42,.08);padding:40px 36px;max-width:380px;width:100%;}
   .login-card h1{font-size:1.4rem;color:var(--navy);margin-bottom:6px;}
   .login-card p{color:var(--slate);font-size:.9rem;margin-bottom:24px;}
-
-  /* SHARED FIELD */
-  .field{margin-bottom:14px;}
-  .field label{display:block;font-size:.8rem;font-weight:700;color:var(--navy);margin-bottom:5px;}
-  .field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;-webkit-appearance:none;appearance:none;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:.82rem;font-weight:700;color:var(--navy);margin-bottom:6px;}
+  .field input,.field select,.field textarea{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:.95rem;font-family:inherit;background:#fff;}
   .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--navy);}
-  .field textarea{resize:vertical;min-height:80px;font-size:1rem;}
-
+  .field textarea{resize:vertical;min-height:70px;}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 22px;border-radius:10px;font-weight:700;font-size:.9rem;border:none;cursor:pointer;background:var(--navy);color:#fff;transition:background .2s;}
   .btn:hover{background:var(--navy2);}
   .btn:disabled{opacity:.6;cursor:not-allowed;}
@@ -43,9 +40,9 @@
   .btn-sm{height:36px;padding:0 14px;font-size:.82rem;}
   .btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--navy);}
   .btn-outline:hover{background:var(--panel);}
-  .btn-red{background:var(--red);color:#fff;}
+  .btn-red{background:var(--red);}
   .btn-red:hover{background:#c93a24;}
-  .btn-green{background:var(--green);color:#fff;}
+  .btn-green{background:var(--green);}
   .btn-green:hover{background:#157a4e;}
   .err-msg{background:#fef2f0;border:1px solid rgba(232,70,44,.3);color:#b5341c;font-size:.82rem;padding:10px 14px;border-radius:8px;margin-bottom:16px;display:none;}
   .ok-msg{background:#e9f7f0;border:1px solid rgba(26,138,90,.3);color:#157a4e;font-size:.82rem;padding:10px 14px;border-radius:8px;margin-bottom:16px;display:none;}
@@ -58,103 +55,87 @@
   .tab-panel{display:none;}
   .tab-panel.active{display:block;}
 
-  /* CARDS */
+  /* ENTRY FORM */
   .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin-bottom:16px;}
-  .card-title{font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
-  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .card-title{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:4px;}
+  .field label{display:block;font-size:.8rem;font-weight:700;color:var(--navy);margin-bottom:5px;}
+  .field input,.field select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;-webkit-appearance:none;appearance:none;}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--navy);}
 
-  /* AXLE */
+  /* AXLE SECTION */
   .axle-block{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden;}
   .axle-header{background:var(--navy);color:#fff;padding:10px 14px;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
   .axle-header .axle-sub{opacity:.7;font-weight:400;text-transform:none;letter-spacing:0;font-size:.78rem;}
-  .tire-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;}
-  .tire-cell{padding:12px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .tire-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);}
+  .tire-cell{padding:12px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
   .tire-cell:nth-child(even){border-right:none;}
-  .tire-label{font-size:.7rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.03em;margin-bottom:10px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
-  .tire-label .pos-badge{background:var(--navy);color:#fff;font-size:.64rem;padding:2px 7px;border-radius:999px;flex-shrink:0;}
-  .tire-fields{display:flex;flex-direction:column;gap:7px;}
-  .tire-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
-  .tf-label{font-size:.68rem;font-weight:700;color:var(--muted);margin-bottom:3px;white-space:nowrap;}
-  .tf-input{width:100%;padding:9px 8px;border:1.5px solid var(--line);border-radius:8px;font-size:1rem;font-family:inherit;background:#fff;-webkit-appearance:none;appearance:none;}
+  .tire-label{font-size:.72rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.03em;margin-bottom:10px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+  .tire-label .pos-badge{background:var(--navy);color:#fff;font-size:.65rem;padding:2px 7px;border-radius:999px;flex-shrink:0;}
+  .tire-fields{display:flex;flex-direction:column;gap:8px;}
+  .tire-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .tf-label{font-size:.7rem;font-weight:700;color:var(--muted);margin-bottom:3px;white-space:nowrap;}
+  .tf-input{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;font-size:1rem;font-family:inherit;background:#fff;-webkit-appearance:none;appearance:none;}
   .tf-input:focus{outline:none;border-color:var(--navy);}
   .tf-input.cond-good{border-color:var(--green);background:#f0faf5;}
   .tf-input.cond-monitor{border-color:#d4a017;background:#fffbf0;}
   .tf-input.cond-replace{border-color:var(--red);background:#fef2f0;}
 
-  /* DAMAGE */
-  .damage-sev{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;}
-  .sev-btn{padding:10px 6px;border:1.5px solid var(--line);border-radius:8px;font-size:.8rem;font-weight:700;background:#fff;cursor:pointer;text-align:center;}
-  .sev-btn.active-minor{border-color:#d4a017;background:#fffbf0;color:#a3720c;}
-  .sev-btn.active-moderate{border-color:#e07020;background:#fff3e8;color:#c05a10;}
-  .sev-btn.active-severe{border-color:var(--red);background:#fef2f0;color:var(--red);}
-
-  /* PHOTOS */
-  .photo-upload-area{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;cursor:pointer;transition:border-color .2s;background:#fff;}
-  .photo-upload-area:hover{border-color:var(--navy);}
-  .photo-upload-area input{display:none;}
-  .photo-upload-area .upload-icon{font-size:1.8rem;margin-bottom:6px;}
-  .photo-upload-area p{color:var(--slate);font-size:.85rem;}
-  .photo-upload-area strong{color:var(--navy);}
-  .photo-previews{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:12px;}
-  .photo-thumb{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid var(--line);}
-  .photo-thumb img{width:100%;height:100%;object-fit:cover;}
-  .photo-thumb .remove-photo{position:absolute;top:3px;right:3px;background:rgba(0,0,0,.6);color:#fff;border:none;border-radius:50%;width:20px;height:20px;font-size:.75rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
-
   /* REPORT */
-  .report-controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:12px;}
-  .report-controls h2{font-size:1.1rem;color:var(--navy);font-weight:700;}
-  .week-nav{display:flex;align-items:center;gap:8px;}
+  .report-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;}
+  .report-header h2{font-size:1.2rem;color:var(--navy);}
+  .week-nav{display:flex;align-items:center;gap:10px;}
   .week-nav button{background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:.88rem;}
   .week-nav button:hover{border-color:var(--navy);}
-  .week-label{font-size:.88rem;font-weight:700;color:var(--navy);min-width:170px;text-align:center;}
-  .filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
-  .filter-bar select{padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;font-size:.88rem;font-family:inherit;background:#fff;-webkit-appearance:none;appearance:none;cursor:pointer;}
-  .filter-bar select:focus{outline:none;border-color:var(--navy);}
+  .week-label{font-size:.9rem;font-weight:700;color:var(--navy);min-width:180px;text-align:center;}
 
-  .report-unit{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:18px;overflow:hidden;}
-  .report-unit-header{background:var(--panel);padding:10px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);}
-  .unit-name{font-weight:700;font-size:.95rem;color:var(--navy);}
-  .unit-meta{font-size:.78rem;color:var(--slate);margin-top:2px;}
-  .report-table{width:100%;border-collapse:collapse;font-size:.82rem;}
-  .report-table th{padding:8px 12px;text-align:left;color:var(--slate);font-size:.71rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;border-bottom:2px solid var(--line);white-space:nowrap;}
-  .report-table td{padding:8px 12px;border-bottom:1px solid var(--line);}
+  .report-unit{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:20px;overflow:hidden;}
+  .report-unit-header{background:var(--panel);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);}
+  .report-unit-header .unit-name{font-weight:700;font-size:1rem;color:var(--navy);}
+  .report-unit-header .unit-meta{font-size:.8rem;color:var(--slate);}
+  .report-table{width:100%;border-collapse:collapse;font-size:.83rem;}
+  .report-table th{padding:9px 14px;text-align:left;color:var(--slate);font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;border-bottom:2px solid var(--line);white-space:nowrap;}
+  .report-table td{padding:9px 14px;border-bottom:1px solid var(--line);}
   .report-table tr:last-child td{border-bottom:none;}
-  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.71rem;font-weight:700;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:700;}
   .pill-good{background:#e9f7f0;color:var(--green);}
   .pill-monitor{background:#fef6e0;color:#a3720c;}
   .pill-replace{background:#fce9e5;color:var(--red);}
-  .pill-minor{background:#fef6e0;color:#a3720c;}
-  .pill-moderate{background:#fff0e0;color:#c05a10;}
-  .pill-severe{background:#fce9e5;color:var(--red);}
-  .damage-block{padding:12px 16px;border-top:1px solid var(--line);background:#fffbf5;}
-  .damage-block .dlabel{font-size:.72rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;}
-  .table-scroll{overflow-x:auto;}
   .empty-state{text-align:center;padding:48px 20px;color:var(--muted);}
   .empty-state .icon{font-size:2.4rem;margin-bottom:12px;}
-  .del-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.8rem;padding:4px 8px;border-radius:6px;white-space:nowrap;}
-  .del-btn:hover{background:#fce9e5;color:var(--red);}
 
   /* PRINT */
   @media print {
-    header.topnav,.tabs,.report-controls .btn,.week-nav,.filter-bar,#logoutBtn,.del-btn{display:none!important;}
+    header.topnav, .tabs, .report-header .btn, .week-nav, #logoutBtn { display:none!important; }
     body{background:#fff;}
     #app{padding:0;}
     .tab-panel{display:block!important;}
     #tabEntry{display:none!important;}
     .print-title{display:block!important;}
-    .report-unit{page-break-inside:avoid;break-inside:avoid;}
-    .photo-print img{width:120px!important;height:120px!important;}
-    a{color:inherit;text-decoration:none;}
+    .report-unit{page-break-inside:avoid;}
   }
-  .print-title{display:none;text-align:center;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid var(--navy);}
-  .print-title h1{font-size:1.3rem;color:var(--navy);}
-  .print-title p{color:var(--slate);font-size:.88rem;margin-top:4px;}
+  .print-title{display:none;text-align:center;margin-bottom:24px;}
+  .print-title h1{font-size:1.4rem;color:var(--navy);}
+  .print-title p{color:var(--slate);font-size:.9rem;}
+
+  /* PHOTO UPLOAD */
+  .photo-upload-area{border:2px dashed var(--line);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:border-color .2s;background:#fff;}
+  .photo-upload-area:hover{border-color:var(--navy);}
+  .photo-upload-area input{display:none;}
+  .photo-upload-area .upload-icon{font-size:2rem;margin-bottom:8px;}
+  .photo-upload-area p{color:var(--slate);font-size:.88rem;}
+  .photo-upload-area strong{color:var(--navy);}
+  .photo-previews{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px;margin-top:14px;}
+  .photo-thumb{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid var(--line);}
+  .photo-thumb img{width:100%;height:100%;object-fit:cover;}
+  .photo-thumb .remove-photo{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.55);color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;}
 
   @media(max-width:480px){
     .wrap{padding:0 12px;}
     .card{padding:14px 12px;}
-    .tire-cell{padding:10px 8px;}
-    .btn{font-size:.85rem;}
+    .tire-cell{padding:10px 10px;}
+    .form-row{grid-template-columns:1fr 1fr;}
+    .btn{font-size:.85rem;padding:0 16px;}
   }
 </style>
 </head>
@@ -162,7 +143,10 @@
 
 <header class="topnav">
   <div class="wrap">
-    <a href="index.html" class="brand"><img src="Logo.png" alt="USFL"> Tire Inspection</a>
+    <a href="index.html" class="brand">
+      <img src="Logo.png" alt="USFL">
+      Tire Inspection
+    </a>
     <button id="logoutBtn" onclick="logout()">Sign Out</button>
   </div>
 </header>
@@ -182,7 +166,7 @@
         <label>Access PIN</label>
         <input type="password" id="pinInput" placeholder="••••" maxlength="10" inputmode="numeric" required>
       </div>
-      <button class="btn btn-full" type="submit">Enter</button>
+      <button class="btn btn-full" type="submit" id="pinBtn">Enter</button>
     </form>
   </div>
 </div>
@@ -196,23 +180,12 @@
       <button class="tab-btn" onclick="switchTab('tabReport',this)">Weekly Report</button>
     </div>
 
-    <!-- ===== LOG INSPECTION ===== -->
+    <!-- ===== LOG INSPECTION TAB ===== -->
     <div id="tabEntry" class="tab-panel active">
 
       <div class="card">
         <div class="card-title">Unit Information</div>
-        <div class="form-row" style="margin-bottom:12px;">
-          <div class="field" style="margin:0">
-            <label>Company</label>
-            <select id="unitCompany">
-              <option value="">— Select Company —</option>
-              <option value="Penske">Penske</option>
-              <option value="Idealease">Idealease</option>
-              <option value="Boxwheel">Boxwheel</option>
-              <option value="McHenry">McHenry</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
+        <div class="form-row">
           <div class="field" style="margin:0">
             <label>Unit Type</label>
             <select id="unitType" onchange="renderTireForm()">
@@ -228,32 +201,18 @@
             <label>Inspection Date</label>
             <input type="date" id="inspDate">
           </div>
-          <div class="field" style="margin:0;grid-column:1/-1">
-            <label>Mileage / Odometer <span style="font-weight:400;color:var(--muted);">(optional)</span></label>
-            <input type="text" id="unitMileage" placeholder="e.g. 125000">
+          <div class="field" style="margin:0">
+            <label>Mileage / Odometer</label>
+            <input type="text" id="unitMileage" placeholder="optional">
           </div>
         </div>
       </div>
 
       <div id="tireFormContainer"></div>
 
-      <!-- DAMAGE -->
+      <!-- PHOTO UPLOAD -->
       <div class="card">
-        <div class="card-title">⚠️ Damage / Findings <span style="font-size:.8rem;font-weight:400;color:var(--muted);">optional</span></div>
-        <div class="damage-sev">
-          <button type="button" class="sev-btn" id="sev-Minor"    onclick="setSeverity('Minor')">Minor</button>
-          <button type="button" class="sev-btn" id="sev-Moderate" onclick="setSeverity('Moderate')">Moderate</button>
-          <button type="button" class="sev-btn" id="sev-Severe"   onclick="setSeverity('Severe')">Severe</button>
-        </div>
-        <div class="field" style="margin:0">
-          <label>Describe damage or findings</label>
-          <textarea id="damageNotes" placeholder="e.g. Cracked mud flap on left rear, missing lug nut on drive axle 1 LFO position…"></textarea>
-        </div>
-      </div>
-
-      <!-- PHOTOS -->
-      <div class="card">
-        <div class="card-title">📷 Photos <span style="font-size:.8rem;font-weight:400;color:var(--muted);">optional — max 10</span></div>
+        <div class="card-title">📷 Photos <span style="font-size:.8rem;font-weight:400;color:var(--muted);">optional</span></div>
         <div class="photo-upload-area" onclick="$('photoInput').click()">
           <input type="file" id="photoInput" accept="image/*" multiple capture="environment" onchange="handlePhotoSelect(event)">
           <div class="upload-icon">📸</div>
@@ -262,26 +221,27 @@
         <div class="photo-previews" id="photoPreviews"></div>
       </div>
 
-      <div style="display:flex;gap:12px;justify-content:flex-end;">
+      <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:4px;">
         <button class="btn btn-outline btn-sm" onclick="clearForm()">Clear</button>
         <button class="btn btn-green" id="submitBtn" onclick="submitReport()">Submit Report</button>
       </div>
+
       <div class="err-msg" id="submitErr" style="margin-top:14px;"></div>
-      <div class="ok-msg"  id="submitOk"  style="margin-top:14px;"></div>
+      <div class="ok-msg" id="submitOk" style="margin-top:14px;"></div>
 
     </div>
 
-    <!-- ===== WEEKLY REPORT ===== -->
+    <!-- ===== WEEKLY REPORT TAB ===== -->
     <div id="tabReport" class="tab-panel">
 
       <div class="print-title">
-        <h1 id="printTitle">US Freight Logistics LLC — Weekly Tire Inspection Report</h1>
+        <h1>US Freight Logistics LLC — Weekly Tire Inspection Report</h1>
         <p id="printWeekLabel"></p>
       </div>
 
-      <div class="report-controls">
+      <div class="report-header">
         <h2>Weekly Tire Report</h2>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
           <div class="week-nav">
             <button onclick="shiftWeek(-1)">&#8249;</button>
             <span class="week-label" id="weekLabel">—</span>
@@ -289,22 +249,6 @@
           </div>
           <button class="btn btn-sm btn-outline" onclick="window.print()">Print / PDF</button>
         </div>
-      </div>
-
-      <div class="filter-bar">
-        <select id="filterCompany" onchange="loadReport()">
-          <option value="">All Companies</option>
-          <option value="Penske">Penske</option>
-          <option value="Idealease">Idealease</option>
-          <option value="Boxwheel">Boxwheel</option>
-          <option value="McHenry">McHenry</option>
-          <option value="Other">Other</option>
-        </select>
-        <select id="filterType" onchange="loadReport()">
-          <option value="">All Unit Types</option>
-          <option value="truck">Trucks</option>
-          <option value="trailer">Trailers</option>
-        </select>
       </div>
 
       <div id="reportContainer"><div class="empty-state"><div class="icon">🔍</div>Loading...</div></div>
@@ -318,10 +262,10 @@
 const SUPABASE_URL = "https://zddpivuekcxkltmdvksk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_0GDzLGv4vzmat_vxv1lScQ_DT4wtsLa";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 const TIRE_PIN = "2026";
 
-const COMPANIES = ["Penske","Idealease","Boxwheel","McHenry","Other"];
-
+// ── Tire position definitions ──────────────────────────────────────────────
 const TRUCK_AXLES = [
   { label:"Steer Axle", sub:"Front", tires:[
     {pos:"LF", label:"Left Front Steer"},
@@ -340,6 +284,7 @@ const TRUCK_AXLES = [
     {pos:"RRO", label:"Right Outer"},
   ]},
 ];
+
 const TRAILER_AXLES = [
   { label:"Trailer Axle 1", sub:"Forward", tires:[
     {pos:"LFO", label:"Left Outer"},
@@ -355,11 +300,11 @@ const TRAILER_AXLES = [
   ]},
 ];
 
+// ── Auth ───────────────────────────────────────────────────────────────────
 let currentTech = '';
-let selectedSeverity = '';
+
 function $(id){ return document.getElementById(id); }
 
-// ── Auth ───────────────────────────────────────────────────────────────────
 $('pinForm').addEventListener('submit', e => {
   e.preventDefault();
   const name = $('techName').value.trim();
@@ -384,18 +329,21 @@ function logout(){
 }
 
 // ── Init ───────────────────────────────────────────────────────────────────
-function initApp(){
+async function initApp(){
+  // Set today's date
   $('inspDate').value = new Date().toISOString().slice(0,10);
   renderTireForm();
   initWeek();
   loadReport();
 }
 
+
 // ── Tire Form ──────────────────────────────────────────────────────────────
 function renderTireForm(){
-  const type  = $('unitType').value;
+  const type = $('unitType').value;
   const axles = type === 'trailer' ? TRAILER_AXLES : TRUCK_AXLES;
-  $('tireFormContainer').innerHTML = axles.map(axle => `
+  const container = $('tireFormContainer');
+  container.innerHTML = axles.map(axle => `
     <div class="axle-block">
       <div class="axle-header">
         ${axle.label}
@@ -404,21 +352,27 @@ function renderTireForm(){
       <div class="tire-grid">
         ${axle.tires.map(t => `
           <div class="tire-cell">
-            <div class="tire-label"><span class="pos-badge">${t.pos}</span>${t.label}</div>
+            <div class="tire-label">
+              <span class="pos-badge">${t.pos}</span>
+              ${t.label}
+            </div>
             <div class="tire-fields">
               <div class="tire-row">
                 <div>
                   <div class="tf-label">Tread (32nds)</div>
-                  <input class="tf-input" type="number" min="0" max="32" step="1" id="td_${t.pos}" placeholder="10" inputmode="decimal">
+                  <input class="tf-input" type="number" min="0" max="32" step="1"
+                    id="td_${t.pos}" placeholder="10" inputmode="decimal">
                 </div>
                 <div>
                   <div class="tf-label">PSI</div>
-                  <input class="tf-input" type="number" min="0" max="200" step="1" id="psi_${t.pos}" placeholder="100" inputmode="decimal">
+                  <input class="tf-input" type="number" min="0" max="200" step="1"
+                    id="psi_${t.pos}" placeholder="100" inputmode="decimal">
                 </div>
               </div>
               <div>
                 <div class="tf-label">Condition</div>
-                <select class="tf-input" id="cond_${t.pos}" onchange="updateCondColor(this)">
+                <select class="tf-input" id="cond_${t.pos}"
+                  onchange="updateCondColor(this,'${t.pos}')">
                   <option value="">— Select —</option>
                   <option value="Good">Good</option>
                   <option value="Monitor">Monitor</option>
@@ -437,15 +391,16 @@ function renderTireForm(){
   `).join('');
 }
 
-function updateCondColor(sel){
+function updateCondColor(sel, pos){
   sel.className = 'tf-input';
-  if(sel.value==='Good')    sel.classList.add('cond-good');
-  if(sel.value==='Monitor') sel.classList.add('cond-monitor');
-  if(sel.value==='Replace') sel.classList.add('cond-replace');
+  if(sel.value === 'Good')    sel.classList.add('cond-good');
+  if(sel.value === 'Monitor') sel.classList.add('cond-monitor');
+  if(sel.value === 'Replace') sel.classList.add('cond-replace');
 }
 
 function getAllTirePositions(){
-  const axles = $('unitType').value==='trailer' ? TRAILER_AXLES : TRUCK_AXLES;
+  const type = $('unitType').value;
+  const axles = type === 'trailer' ? TRAILER_AXLES : TRUCK_AXLES;
   return axles.flatMap(a => a.tires);
 }
 
@@ -460,30 +415,26 @@ function collectTireData(){
   }));
 }
 
-// ── Damage ─────────────────────────────────────────────────────────────────
-function setSeverity(sev){
-  selectedSeverity = selectedSeverity === sev ? '' : sev;
-  ['Minor','Moderate','Severe'].forEach(s => {
-    const btn = $('sev-'+s);
-    btn.className = 'sev-btn' + (selectedSeverity===s ? ' active-'+s.toLowerCase() : '');
-  });
-}
-
 // ── Photos ─────────────────────────────────────────────────────────────────
 let selectedPhotos = [];
 
 function handlePhotoSelect(e){
-  Array.from(e.target.files||[]).forEach(f => {
+  const files = Array.from(e.target.files || []);
+  files.forEach(f => {
     if(selectedPhotos.length >= 10) return;
     const reader = new FileReader();
-    reader.onload = ev => { selectedPhotos.push({file:f, dataUrl:ev.target.result}); renderPhotoThumbs(); };
+    reader.onload = ev => {
+      selectedPhotos.push({file: f, dataUrl: ev.target.result});
+      renderPhotoThumbs();
+    };
     reader.readAsDataURL(f);
   });
   e.target.value = '';
 }
 
 function renderPhotoThumbs(){
-  $('photoPreviews').innerHTML = selectedPhotos.map((p,i) => `
+  const container = $('photoPreviews');
+  container.innerHTML = selectedPhotos.map((p,i) => `
     <div class="photo-thumb">
       <img src="${p.dataUrl}" alt="photo ${i+1}">
       <button class="remove-photo" onclick="removePhoto(${i})">✕</button>
@@ -491,246 +442,270 @@ function renderPhotoThumbs(){
   `).join('');
 }
 
-function removePhoto(i){ selectedPhotos.splice(i,1); renderPhotoThumbs(); }
+function removePhoto(i){
+  selectedPhotos.splice(i, 1);
+  renderPhotoThumbs();
+}
 
 async function uploadPhotos(unit, date){
   const urls = [];
-  for(let i=0; i<selectedPhotos.length; i++){
+  for(let i = 0; i < selectedPhotos.length; i++){
     const p = selectedPhotos[i];
     const ext = p.file.name.split('.').pop() || 'jpg';
-    const path = `${date}/${unit.replace(/\//g,'-')}/${Date.now()}_${i}.${ext}`;
-    const {error} = await sb.storage.from('tire-report-photos').upload(path, p.file, {contentType:p.file.type, upsert:true});
+    const path = `${date}/${unit}/${Date.now()}_${i}.${ext}`;
+    const {data, error} = await sb.storage
+      .from('tire-report-photos')
+      .upload(path, p.file, {contentType: p.file.type, upsert: true});
     if(!error){
-      const {data:pub} = sb.storage.from('tire-report-photos').getPublicUrl(path);
+      const {data: pub} = sb.storage.from('tire-report-photos').getPublicUrl(path);
       urls.push(pub.publicUrl);
     }
   }
   return urls;
 }
 
-// ── Clear / Submit ─────────────────────────────────────────────────────────
 function clearForm(){
-  $('unitNumber').value=''; $('unitMileage').value=''; $('unitCompany').value='';
-  $('inspDate').value=new Date().toISOString().slice(0,10);
-  $('damageNotes').value=''; selectedSeverity='';
-  ['Minor','Moderate','Severe'].forEach(s => $('sev-'+s).className='sev-btn');
-  selectedPhotos=[]; renderPhotoThumbs(); renderTireForm();
-  $('submitErr').style.display='none'; $('submitOk').style.display='none';
+  $('unitNumber').value = '';
+  $('unitMileage').value = '';
+  $('inspDate').value = new Date().toISOString().slice(0,10);
+  selectedPhotos = [];
+  renderPhotoThumbs();
+  renderTireForm();
+  $('submitErr').style.display='none';
+  $('submitOk').style.display='none';
 }
 
+// ── Submit ─────────────────────────────────────────────────────────────────
 async function submitReport(){
-  const unit    = $('unitNumber').value.trim();
-  const date    = $('inspDate').value;
-  const type    = $('unitType').value;
+  const unit = $('unitNumber').value.trim();
+  const date = $('inspDate').value;
+  const type = $('unitType').value;
   const mileage = $('unitMileage').value.trim();
-  const company = $('unitCompany').value;
-  const dmgNote = $('damageNotes').value.trim();
 
-  $('submitErr').style.display='none'; $('submitOk').style.display='none';
+  $('submitErr').style.display='none';
+  $('submitOk').style.display='none';
+
   if(!unit){ showErr('Please enter a unit number.'); return; }
   if(!date){ showErr('Please select an inspection date.'); return; }
 
   const tires = collectTireData();
-  if(!tires.some(t=>t.tread||t.psi||t.cond)){ showErr('Please fill in at least one tire reading.'); return; }
+  const filled = tires.filter(t => t.tread || t.psi || t.cond);
+  if(filled.length === 0){ showErr('Please fill in at least one tire reading.'); return; }
 
   const btn = $('submitBtn');
-  btn.disabled=true; btn.textContent='Saving…';
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
 
   try {
-    let photoUrls=[];
-    if(selectedPhotos.length>0){ btn.textContent='Uploading photos…'; photoUrls=await uploadPhotos(unit,date); }
+    // Upload photos first
+    let photoUrls = [];
+    if(selectedPhotos.length > 0){
+      btn.textContent = 'Uploading photos…';
+      photoUrls = await uploadPhotos(unit, date);
+    }
 
     const {error} = await sb.from('equipment_tire_reports').insert({
-      report_date:  date,
-      unit_number:  unit,
-      unit_type:    type,
-      company:      company||null,
-      mileage:      mileage||null,
-      submitted_by: currentTech,
-      tires,
-      damage_severity: selectedSeverity||null,
-      damage_notes:    dmgNote||null,
-      photo_urls:   photoUrls.length ? photoUrls : null,
+      report_date:    date,
+      unit_number:    unit,
+      unit_type:      type,
+      mileage:        mileage || null,
+      submitted_by:   currentTech,
+      tires:          tires,
+      photo_urls:     photoUrls.length ? photoUrls : null,
     });
     if(error) throw error;
-    $('submitOk').textContent=`Report saved for ${unit} on ${formatDate(date)}.`;
+    $('submitOk').textContent = `Report saved for ${unit} on ${formatDate(date)}.`;
     $('submitOk').style.display='block';
     clearForm();
   } catch(err){
-    showErr('Error saving: '+(err.message||err));
+    showErr('Error saving: ' + (err.message || err));
   } finally {
-    btn.disabled=false; btn.textContent='Submit Report';
+    btn.disabled = false;
+    btn.textContent = 'Submit Report';
   }
 }
 
-function showErr(msg){ $('submitErr').textContent=msg; $('submitErr').style.display='block'; }
-
-// ── Week nav ───────────────────────────────────────────────────────────────
-let currentWeekStart=null;
-
-function initWeek(){
-  const now=new Date(), day=now.getDay(), diff=(day===0?-6:1-day);
-  const mon=new Date(now); mon.setDate(now.getDate()+diff); mon.setHours(0,0,0,0);
-  currentWeekStart=mon; updateWeekLabel();
+function showErr(msg){
+  $('submitErr').textContent = msg;
+  $('submitErr').style.display='block';
 }
 
-function weekEnd(s){ const e=new Date(s); e.setDate(e.getDate()+6); return e; }
+// ── Weekly Report ──────────────────────────────────────────────────────────
+let currentWeekStart = null;
+
+function initWeek(){
+  const now = new Date();
+  // Week starts Monday
+  const day = now.getDay(); // 0=Sun
+  const diff = (day === 0 ? -6 : 1 - day);
+  const mon = new Date(now);
+  mon.setDate(now.getDate() + diff);
+  mon.setHours(0,0,0,0);
+  currentWeekStart = mon;
+  updateWeekLabel();
+}
+
+function weekEnd(start){
+  const e = new Date(start);
+  e.setDate(e.getDate() + 6);
+  return e;
+}
 
 function updateWeekLabel(){
-  const lbl=`${formatDate(currentWeekStart)} – ${formatDate(weekEnd(currentWeekStart))}`;
-  $('weekLabel').textContent=lbl;
-  $('printWeekLabel').textContent=`Week of ${lbl}`;
-  const co=$('filterCompany')?.value;
-  $('printTitle').textContent=`${co?co+' — ':''}US Freight Logistics LLC — Weekly Tire Inspection Report`;
+  const s = currentWeekStart;
+  const e = weekEnd(s);
+  const lbl = `${formatDate(s)} – ${formatDate(e)}`;
+  $('weekLabel').textContent = lbl;
+  $('printWeekLabel').textContent = `Week of ${lbl}`;
 }
 
 function shiftWeek(dir){
-  currentWeekStart.setDate(currentWeekStart.getDate()+dir*7);
-  updateWeekLabel(); loadReport();
+  currentWeekStart.setDate(currentWeekStart.getDate() + dir*7);
+  updateWeekLabel();
+  loadReport();
 }
 
-// ── Load Report ────────────────────────────────────────────────────────────
 async function loadReport(){
-  updateWeekLabel();
-  const container=$('reportContainer');
-  container.innerHTML='<div class="empty-state"><div class="icon">⏳</div>Loading…</div>';
+  const container = $('reportContainer');
+  container.innerHTML = '<div class="empty-state"><div class="icon">⏳</div>Loading…</div>';
 
-  const s=currentWeekStart.toISOString().slice(0,10);
-  const e=weekEnd(currentWeekStart).toISOString().slice(0,10);
-  const co=$('filterCompany').value;
-  const tp=$('filterType').value;
+  const s = currentWeekStart.toISOString().slice(0,10);
+  const e = weekEnd(currentWeekStart).toISOString().slice(0,10);
 
   try {
-    let q=sb.from('equipment_tire_reports').select('*')
-      .gte('report_date',s).lte('report_date',e)
-      .order('report_date',{ascending:true}).order('unit_number',{ascending:true});
-    if(co) q=q.eq('company',co);
-    if(tp) q=q.eq('unit_type',tp);
+    const {data, error} = await sb
+      .from('equipment_tire_reports')
+      .select('*')
+      .gte('report_date', s)
+      .lte('report_date', e)
+      .order('report_date', {ascending:true})
+      .order('unit_number', {ascending:true});
 
-    const {data,error}=await q;
     if(error) throw error;
-    if(!data||data.length===0){
-      container.innerHTML='<div class="empty-state"><div class="icon">📋</div><strong>No inspections found</strong><br>No reports for this week / filter.</div>';
+    if(!data || data.length === 0){
+      container.innerHTML = '<div class="empty-state"><div class="icon">📋</div><strong>No inspections found</strong><br>No reports submitted for this week.</div>';
       return;
     }
     renderReport(data);
   } catch(err){
-    container.innerHTML=`<div class="empty-state" style="color:var(--red);">Error: ${err.message}</div>`;
+    container.innerHTML = `<div class="empty-state" style="color:var(--red);">Error loading report: ${err.message}</div>`;
   }
 }
 
-// ── Render Report ──────────────────────────────────────────────────────────
 function renderReport(rows){
-  const container=$('reportContainer');
-  const allTires=rows.flatMap(r=>r.tires||[]);
-  const replaceCount=allTires.filter(t=>t.cond==='Replace').length;
-  const monitorCount=allTires.filter(t=>t.cond==='Monitor').length;
-  const dmgCount=rows.filter(r=>r.damage_notes).length;
+  const container = $('reportContainer');
 
-  let html=`
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px;">
-      <div class="card" style="margin:0;padding:14px 16px;">
-        <div style="font-size:1.4rem;font-weight:800;color:var(--navy);">${rows.length}</div>
-        <div style="font-size:.75rem;color:var(--slate);font-weight:600;">Units Inspected</div>
+  // Summary bar
+  const totalTires = rows.reduce((n,r) => n + (r.tires?.length||0), 0);
+  const allTires = rows.flatMap(r => r.tires||[]);
+  const replaceCount = allTires.filter(t => t.cond === 'Replace').length;
+  const monitorCount = allTires.filter(t => t.cond === 'Monitor').length;
+
+  let html = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px;">
+      <div class="card" style="margin:0;padding:16px 20px;">
+        <div style="font-size:1.5rem;font-weight:800;color:var(--navy);">${rows.length}</div>
+        <div style="font-size:.78rem;color:var(--slate);font-weight:600;">Units Inspected</div>
       </div>
-      <div class="card" style="margin:0;padding:14px 16px;">
-        <div style="font-size:1.4rem;font-weight:800;color:var(--red);">${replaceCount}</div>
-        <div style="font-size:.75rem;color:var(--slate);font-weight:600;">Need Replacement</div>
+      <div class="card" style="margin:0;padding:16px 20px;">
+        <div style="font-size:1.5rem;font-weight:800;color:var(--navy);">${totalTires}</div>
+        <div style="font-size:.78rem;color:var(--slate);font-weight:600;">Total Tires Logged</div>
       </div>
-      <div class="card" style="margin:0;padding:14px 16px;">
-        <div style="font-size:1.4rem;font-weight:800;color:#a3720c;">${monitorCount}</div>
-        <div style="font-size:.75rem;color:var(--slate);font-weight:600;">Monitor</div>
+      <div class="card" style="margin:0;padding:16px 20px;">
+        <div style="font-size:1.5rem;font-weight:800;color:var(--red);">${replaceCount}</div>
+        <div style="font-size:.78rem;color:var(--slate);font-weight:600;">Need Replacement</div>
       </div>
-      <div class="card" style="margin:0;padding:14px 16px;">
-        <div style="font-size:1.4rem;font-weight:800;color:#c05a10;">${dmgCount}</div>
-        <div style="font-size:.75rem;color:var(--slate);font-weight:600;">Units w/ Damage</div>
+      <div class="card" style="margin:0;padding:16px 20px;">
+        <div style="font-size:1.5rem;font-weight:800;color:#a3720c;">${monitorCount}</div>
+        <div style="font-size:.78rem;color:var(--slate);font-weight:600;">Monitor</div>
       </div>
     </div>
   `;
 
   rows.forEach(row => {
-    const tires=row.tires||[];
-    const hasDmg=row.damage_notes;
-    const hasPhotos=row.photo_urls&&row.photo_urls.length;
-    html+=`
+    const tires = row.tires || [];
+    html += `
       <div class="report-unit">
         <div class="report-unit-header">
           <div>
             <span class="unit-name">Unit ${row.unit_number}</span>
-            <span style="margin-left:8px;font-size:.72rem;background:var(--navy);color:#fff;padding:2px 8px;border-radius:999px;">${row.unit_type==='trailer'?'Trailer':'Truck'}</span>
-            ${row.company?`<span style="margin-left:6px;font-size:.72rem;background:var(--panel);color:var(--slate);padding:2px 8px;border-radius:999px;border:1px solid var(--line);">${row.company}</span>`:''}
-            <div class="unit-meta">${formatDate(row.report_date)} · By: ${row.submitted_by||'—'}${row.mileage?' · '+Number(row.mileage).toLocaleString()+' mi':''}</div>
+            <span style="margin-left:10px;font-size:.78rem;background:var(--navy);color:#fff;padding:2px 8px;border-radius:999px;">${row.unit_type==='trailer'?'Trailer':'Truck'}</span>
           </div>
-          <button class="del-btn" onclick="deleteReport('${row.id}')">🗑 Delete</button>
+          <div class="unit-meta">
+            ${formatDate(row.report_date)} &nbsp;·&nbsp;
+            By: ${row.submitted_by || '—'}
+            ${row.mileage ? ' &nbsp;·&nbsp; ' + Number(row.mileage).toLocaleString() + ' mi' : ''}
+          </div>
         </div>
         <div class="table-scroll">
           <table class="report-table">
-            <thead><tr><th>Position</th><th>Tread (32nds)</th><th>PSI</th><th>Condition</th><th>Notes</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Position</th>
+                <th>Tread (32nds)</th>
+                <th>PSI</th>
+                <th>Condition</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
             <tbody>
-              ${tires.map(t=>`
+              ${tires.map(t => `
                 <tr>
-                  <td><strong>${t.pos}</strong> <span style="color:var(--muted);font-size:.78em;">${t.label||''}</span></td>
-                  <td>${t.tread?t.tread+'/32"':'<span style="color:var(--muted)">—</span>'}</td>
-                  <td>${t.psi?t.psi+' psi':'<span style="color:var(--muted)">—</span>'}</td>
+                  <td><strong>${t.pos}</strong> <span style="color:var(--muted);font-size:.8em;">${t.label||''}</span></td>
+                  <td>${t.tread ? t.tread + '/32"' : '<span style="color:var(--muted)">—</span>'}</td>
+                  <td>${t.psi ? t.psi + ' psi' : '<span style="color:var(--muted)">—</span>'}</td>
                   <td>${condPill(t.cond)}</td>
-                  <td style="color:var(--slate);font-size:.8em;">${t.note||'—'}</td>
+                  <td style="color:var(--slate);font-size:.82em;">${t.note || '—'}</td>
                 </tr>
               `).join('')}
             </tbody>
           </table>
         </div>
-        ${hasDmg?`
-          <div class="damage-block">
-            <div class="dlabel">⚠️ Damage / Findings${row.damage_severity?' — <span class="pill pill-'+row.damage_severity.toLowerCase()+'">'+row.damage_severity+'</span>':''}</div>
-            <div style="font-size:.85rem;color:var(--ink);">${row.damage_notes}</div>
-          </div>
-        `:''}
-        ${hasPhotos?`
-          <div style="padding:12px 16px;border-top:1px solid var(--line);" class="photo-print">
-            <div style="font-size:.72rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;">Photos (${row.photo_urls.length})</div>
+        ${row.photo_urls && row.photo_urls.length ? `
+          <div style="padding:14px 18px;border-top:1px solid var(--line);">
+            <div style="font-size:.75rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;">Photos (${row.photo_urls.length})</div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              ${row.photo_urls.map(url=>`<a href="${url}" target="_blank"><img src="${url}" style="height:90px;width:90px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block;"></a>`).join('')}
+              ${row.photo_urls.map(url => `<a href="${url}" target="_blank"><img src="${url}" style="height:80px;width:80px;object-fit:cover;border-radius:8px;border:1px solid var(--line);"></a>`).join('')}
             </div>
           </div>
-        `:''}
+        ` : ''}
       </div>
     `;
   });
 
-  container.innerHTML=html;
+  container.innerHTML = html;
 }
 
-// ── Delete ─────────────────────────────────────────────────────────────────
-async function deleteReport(id){
-  if(!confirm('Delete this inspection report? This cannot be undone.')) return;
-  const {error}=await sb.from('equipment_tire_reports').delete().eq('id',id);
-  if(error){ alert('Error deleting: '+error.message); return; }
-  loadReport();
-}
-
-// ── Helpers ────────────────────────────────────────────────────────────────
 function condPill(cond){
   if(!cond) return '<span style="color:var(--muted)">—</span>';
-  const cls=cond==='Good'?'pill-good':cond==='Monitor'?'pill-monitor':'pill-replace';
+  const cls = cond==='Good'?'pill-good':cond==='Monitor'?'pill-monitor':'pill-replace';
   return `<span class="pill ${cls}">${cond}</span>`;
 }
 
+// ── Helpers ────────────────────────────────────────────────────────────────
 function formatDate(d){
   if(!d) return '—';
-  const dt=typeof d==='string'?new Date(d+'T00:00:00'):d;
+  const dt = typeof d === 'string' ? new Date(d + 'T00:00:00') : d;
   return dt.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
 }
 
-function switchTab(id,btn){
-  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  $(id).classList.add('active'); btn.classList.add('active');
-  if(id==='tabReport') loadReport();
+function switchTab(id, btn){
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  $(id).classList.add('active');
+  btn.classList.add('active');
+  if(id === 'tabReport') loadReport();
 }
 
-// ── Auto-login ─────────────────────────────────────────────────────────────
-const saved=sessionStorage.getItem('tireTech');
-if(saved){ currentTech=saved; $('pinScreen').style.display='none'; $('app').style.display='block'; $('logoutBtn').style.display='block'; initApp(); }
+// ── Auto-login if session saved ────────────────────────────────────────────
+const saved = sessionStorage.getItem('tireTech');
+if(saved){
+  currentTech = saved;
+  $('pinScreen').style.display = 'none';
+  $('app').style.display = 'block';
+  $('logoutBtn').style.display = 'block';
+  initApp();
+}
 </script>
 </body>
 </html>
