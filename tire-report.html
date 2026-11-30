@@ -106,17 +106,25 @@
 
   /* PRINT */
   @media print {
-    header.topnav, .tabs, .report-header .btn, .week-nav, #logoutBtn { display:none!important; }
+    header.topnav,.tabs,.report-controls,.filter-bar,.del-btn,#logoutBtn{display:none!important;}
     body{background:#fff;}
     #app{padding:0;}
     .tab-panel{display:block!important;}
     #tabEntry{display:none!important;}
     .print-title{display:block!important;}
-    .report-unit{page-break-inside:avoid;}
+    .report-unit{page-break-inside:avoid;break-inside:avoid;}
+    .photo-print{display:block!important;}
+    .photo-print img{
+      width:130px!important;height:130px!important;
+      object-fit:cover!important;display:inline-block!important;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    }
+    .photo-print .photo-row{display:flex!important;flex-wrap:wrap!important;gap:8px!important;}
+    img{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   }
-  .print-title{display:none;text-align:center;margin-bottom:24px;}
-  .print-title h1{font-size:1.4rem;color:var(--navy);}
-  .print-title p{color:var(--slate);font-size:.9rem;}
+  .print-title{display:none;text-align:center;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid var(--navy);}
+  .print-title h1{font-size:1.3rem;color:var(--navy);}
+  .print-title p{color:var(--slate);font-size:.88rem;margin-top:4px;}
 
   /* PHOTO UPLOAD */
   .photo-upload-area{border:2px dashed var(--line);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:border-color .2s;background:#fff;}
@@ -247,7 +255,7 @@
             <span class="week-label" id="weekLabel">—</span>
             <button onclick="shiftWeek(1)">&#8250;</button>
           </div>
-          <button class="btn btn-sm btn-outline" onclick="window.print()">Print / PDF</button>
+          <button class="btn btn-sm btn-outline" onclick="printReport()">Print / PDF</button>
         </div>
       </div>
 
@@ -662,10 +670,10 @@ function renderReport(rows){
           </table>
         </div>
         ${row.photo_urls && row.photo_urls.length ? `
-          <div style="padding:14px 18px;border-top:1px solid var(--line);">
+          <div class="photo-print" style="padding:14px 18px;border-top:1px solid var(--line);">
             <div style="font-size:.75rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;">Photos (${row.photo_urls.length})</div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              ${row.photo_urls.map(url => `<a href="${url}" target="_blank"><img src="${url}" style="height:80px;width:80px;object-fit:cover;border-radius:8px;border:1px solid var(--line);"></a>`).join('')}
+            <div class="photo-row" style="display:flex;flex-wrap:wrap;gap:8px;">
+              ${row.photo_urls.map(url => `<img src="${url}" crossorigin="anonymous" style="height:90px;width:90px;object-fit:cover;border-radius:8px;border:1px solid #ddd;display:block;">`).join('')}
             </div>
           </div>
         ` : ''}
@@ -695,6 +703,26 @@ function switchTab(id, btn){
   $(id).classList.add('active');
   btn.classList.add('active');
   if(id === 'tabReport') loadReport();
+}
+
+// ── Print ──────────────────────────────────────────────────────────────────
+function printReport(){
+  const imgs = Array.from(document.querySelectorAll('.photo-print img'));
+  if(imgs.length === 0){ window.print(); return; }
+  const btn = document.querySelector('#tabReport .btn-outline');
+  if(btn){ btn.textContent='Loading photos…'; btn.disabled=true; }
+  let loaded = 0;
+  const done = () => {
+    if(btn){ btn.textContent='Print / PDF'; btn.disabled=false; }
+    window.print();
+  };
+  imgs.forEach(img => {
+    if(img.complete && img.naturalWidth){ loaded++; if(loaded===imgs.length) done(); }
+    else {
+      img.onload  = () => { loaded++; if(loaded===imgs.length) done(); };
+      img.onerror = () => { loaded++; if(loaded===imgs.length) done(); };
+    }
+  });
 }
 
 // ── Auto-login if session saved ────────────────────────────────────────────
