@@ -206,6 +206,17 @@
             <input type="text" id="unitNumber" placeholder="e.g. T-101" autocomplete="off">
           </div>
           <div class="field" style="margin:0">
+            <label>Company</label>
+            <select id="unitCompany">
+              <option value="">— Select —</option>
+              <option value="Penske">Penske</option>
+              <option value="Idealease">Idealease</option>
+              <option value="Boxwheel">Boxwheel</option>
+              <option value="McHenry">McHenry</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0">
             <label>Inspection Date</label>
             <input type="date" id="inspDate">
           </div>
@@ -217,6 +228,23 @@
       </div>
 
       <div id="tireFormContainer"></div>
+
+      <!-- DAMAGE / FINDINGS -->
+      <div class="card">
+        <div class="card-title">⚠️ Damage / Findings <span style="font-size:.8rem;font-weight:400;color:var(--muted);">optional</span></div>
+        <div class="field" style="margin-bottom:12px;">
+          <label>Severity</label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+            <button type="button" class="sev-btn" id="sevMinor"   onclick="setSeverity('Minor')"   style="flex:1;padding:10px 8px;border-radius:10px;border:2px solid #d0d7de;background:#fff;font-size:.88rem;font-weight:700;cursor:pointer;color:#555;transition:all .15s;">Minor</button>
+            <button type="button" class="sev-btn" id="sevModerate" onclick="setSeverity('Moderate')" style="flex:1;padding:10px 8px;border-radius:10px;border:2px solid #d0d7de;background:#fff;font-size:.88rem;font-weight:700;cursor:pointer;color:#555;transition:all .15s;">Moderate</button>
+            <button type="button" class="sev-btn" id="sevSevere"  onclick="setSeverity('Severe')"  style="flex:1;padding:10px 8px;border-radius:10px;border:2px solid #d0d7de;background:#fff;font-size:.88rem;font-weight:700;cursor:pointer;color:#555;transition:all .15s;">Severe</button>
+          </div>
+        </div>
+        <div class="field" style="margin:0;">
+          <label>Description of Findings</label>
+          <textarea id="damageNotes" rows="3" placeholder="Describe any damage, leaks, cracks, or other findings found during inspection…" style="font-size:1rem;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;resize:vertical;font-family:inherit;color:var(--navy);"></textarea>
+        </div>
+      </div>
 
       <!-- PHOTO UPLOAD -->
       <div class="card">
@@ -255,6 +283,14 @@
             <span class="week-label" id="weekLabel">—</span>
             <button onclick="shiftWeek(1)">&#8250;</button>
           </div>
+          <select id="filterCompany" onchange="loadReport()" style="font-size:.85rem;padding:7px 10px;border-radius:8px;border:1.5px solid var(--line);color:var(--navy);background:#fff;">
+            <option value="">All Companies</option>
+            <option value="Penske">Penske</option>
+            <option value="Idealease">Idealease</option>
+            <option value="Boxwheel">Boxwheel</option>
+            <option value="McHenry">McHenry</option>
+            <option value="Other">Other</option>
+          </select>
           <button class="btn btn-sm btn-outline" onclick="printReport()">Print / PDF</button>
         </div>
       </div>
@@ -472,10 +508,34 @@ async function uploadPhotos(unit, date){
   return urls;
 }
 
+let selectedSeverity = '';
+
+function setSeverity(sev){
+  selectedSeverity = selectedSeverity === sev ? '' : sev;
+  ['Minor','Moderate','Severe'].forEach(s => {
+    const btn = $('sev'+s);
+    if(!btn) return;
+    const colors = {Minor:'#2563eb',Moderate:'#d97706',Severe:'#dc2626'};
+    if(selectedSeverity === s){
+      btn.style.borderColor = colors[s];
+      btn.style.background  = colors[s];
+      btn.style.color       = '#fff';
+    } else {
+      btn.style.borderColor = '#d0d7de';
+      btn.style.background  = '#fff';
+      btn.style.color       = '#555';
+    }
+  });
+}
+
 function clearForm(){
   $('unitNumber').value = '';
   $('unitMileage').value = '';
+  $('unitCompany').value = '';
   $('inspDate').value = new Date().toISOString().slice(0,10);
+  $('damageNotes').value = '';
+  selectedSeverity = '';
+  setSeverity('');
   selectedPhotos = [];
   renderPhotoThumbs();
   renderTireForm();
@@ -489,6 +549,8 @@ async function submitReport(){
   const date = $('inspDate').value;
   const type = $('unitType').value;
   const mileage = $('unitMileage').value.trim();
+  const company = $('unitCompany').value;
+  const damageNotes = $('damageNotes').value.trim();
 
   $('submitErr').style.display='none';
   $('submitOk').style.display='none';
@@ -513,13 +575,16 @@ async function submitReport(){
     }
 
     const {error} = await sb.from('equipment_tire_reports').insert({
-      report_date:    date,
-      unit_number:    unit,
-      unit_type:      type,
-      mileage:        mileage || null,
-      submitted_by:   currentTech,
-      tires:          tires,
-      photo_urls:     photoUrls.length ? photoUrls : null,
+      report_date:      date,
+      unit_number:      unit,
+      unit_type:        type,
+      company:          company || null,
+      mileage:          mileage || null,
+      submitted_by:     currentTech,
+      tires:            tires,
+      photo_urls:       photoUrls.length ? photoUrls : null,
+      damage_severity:  selectedSeverity || null,
+      damage_notes:     damageNotes || null,
     });
     if(error) throw error;
     $('submitOk').textContent = `Report saved for ${unit} on ${formatDate(date)}.`;
@@ -581,11 +646,14 @@ async function loadReport(){
   const e = weekEnd(currentWeekStart).toISOString().slice(0,10);
 
   try {
-    const {data, error} = await sb
+    const company = $('filterCompany') ? $('filterCompany').value : '';
+    let q = sb
       .from('equipment_tire_reports')
       .select('*')
       .gte('report_date', s)
-      .lte('report_date', e)
+      .lte('report_date', e);
+    if(company) q = q.eq('company', company);
+    const {data, error} = await q
       .order('report_date', {ascending:true})
       .order('unit_number', {ascending:true});
 
@@ -643,6 +711,7 @@ function renderReport(rows){
             ${formatDate(row.report_date)} &nbsp;·&nbsp;
             By: ${row.submitted_by || '—'}
             ${row.mileage ? ' &nbsp;·&nbsp; ' + Number(row.mileage).toLocaleString() + ' mi' : ''}
+            ${row.company ? ` &nbsp;·&nbsp; <span style="background:#e8f0fe;color:#1a56db;padding:1px 7px;border-radius:999px;font-weight:700;">${row.company}</span>` : ''}
           </div>
         </div>
         <div class="table-scroll">
@@ -669,6 +738,17 @@ function renderReport(rows){
             </tbody>
           </table>
         </div>
+        ${row.damage_severity || row.damage_notes ? `
+          <div style="padding:14px 18px;border-top:1px solid var(--line);background:#fffbf0;">
+            <div style="font-size:.75rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;">⚠️ Damage / Findings</div>
+            ${row.damage_severity ? `<span style="display:inline-block;padding:3px 12px;border-radius:999px;font-size:.82rem;font-weight:700;margin-bottom:8px;${
+              row.damage_severity==='Minor'   ? 'background:#dbeafe;color:#1d4ed8;' :
+              row.damage_severity==='Moderate'? 'background:#fef3c7;color:#92400e;' :
+                                                'background:#fee2e2;color:#991b1b;'
+            }">${row.damage_severity}</span>` : ''}
+            ${row.damage_notes ? `<div style="font-size:.88rem;color:var(--navy);line-height:1.5;">${row.damage_notes}</div>` : ''}
+          </div>
+        ` : ''}
         ${row.photo_urls && row.photo_urls.length ? `
           <div class="photo-print" style="padding:14px 18px;border-top:1px solid var(--line);">
             <div style="font-size:.75rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;">Photos (${row.photo_urls.length})</div>
