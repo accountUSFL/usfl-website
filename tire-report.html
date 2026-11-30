@@ -308,7 +308,7 @@ const SUPABASE_KEY = "sb_publishable_0GDzLGv4vzmat_vxv1lScQ_DT4wtsLa";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const TIRE_PIN  = "2026";
-const ADMIN_PIN = "1969";
+const ADMIN_PIN = "1996";
 let isAdmin = false;
 
 // ── Tire position definitions ──────────────────────────────────────────────
@@ -765,75 +765,97 @@ function renderReport(rows){
     </div>
   `;
 
-  rows.forEach(row => {
+  rows.forEach((row, idx) => {
     const tires = row.tires || [];
+    const replaces = tires.filter(t => t.cond === 'Replace').length;
+    const monitors = tires.filter(t => t.cond === 'Monitor').length;
+    const bodyId = 'ru_body_' + idx;
+    const arrowId = 'ru_arrow_' + idx;
+    const statusBadges = [
+      replaces ? `<span style="background:#fee2e2;color:#991b1b;padding:1px 7px;border-radius:999px;font-size:.72rem;font-weight:700;">${replaces} Replace</span>` : '',
+      monitors ? `<span style="background:#fef3c7;color:#92400e;padding:1px 7px;border-radius:999px;font-size:.72rem;font-weight:700;">${monitors} Monitor</span>` : '',
+      row.damage_severity ? `<span style="${row.damage_severity==='Severe'?'background:#fee2e2;color:#991b1b;':row.damage_severity==='Moderate'?'background:#fef3c7;color:#92400e;':'background:#dbeafe;color:#1d4ed8;'}padding:1px 7px;border-radius:999px;font-size:.72rem;font-weight:700;">⚠️ ${row.damage_severity}</span>` : '',
+    ].filter(Boolean).join(' ');
+
     html += `
       <div class="report-unit">
-        <div class="report-unit-header">
-          <div>
+        <div class="report-unit-header" onclick="toggleUnit('${bodyId}','${arrowId}')" style="cursor:pointer;user-select:none;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span class="unit-name">Unit ${row.unit_number}</span>
-            <span style="margin-left:10px;font-size:.78rem;background:var(--navy);color:#fff;padding:2px 8px;border-radius:999px;">${row.unit_type==='trailer'?'Trailer':'Truck'}</span>
+            <span style="font-size:.78rem;background:var(--navy);color:#fff;padding:2px 8px;border-radius:999px;">${row.unit_type==='trailer'?'Trailer':'Truck'}</span>
+            ${row.company ? `<span style="background:#e8f0fe;color:#1a56db;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:700;">${row.company}</span>` : ''}
+            ${statusBadges}
           </div>
-          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <div class="unit-meta">
-              ${formatDate(row.report_date)} &nbsp;·&nbsp;
-              By: ${row.submitted_by || '—'}
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="unit-meta" style="font-size:.75rem;">
+              ${formatDate(row.report_date)} &nbsp;·&nbsp; ${row.submitted_by || '—'}
               ${row.mileage ? ' &nbsp;·&nbsp; ' + Number(row.mileage).toLocaleString() + ' mi' : ''}
-              ${row.company ? ` &nbsp;·&nbsp; <span style="background:#e8f0fe;color:#1a56db;padding:1px 7px;border-radius:999px;font-weight:700;">${row.company}</span>` : ''}
             </div>
-            ${isAdmin ? `<button onclick="deleteReport('${row.id}')" style="background:none;border:1.5px solid var(--red);color:var(--red);font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:8px;cursor:pointer;" class="no-print">🗑 Delete</button>` : ''}
+            ${isAdmin ? `<button onclick="event.stopPropagation();deleteReport('${row.id}')" style="background:none;border:1.5px solid var(--red);color:var(--red);font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:8px;cursor:pointer;" class="no-print">🗑</button>` : ''}
+            <span id="${arrowId}" style="font-size:1rem;color:var(--slate);transition:transform .2s;display:inline-block;transform:rotate(0deg);">▾</span>
           </div>
         </div>
-        <div class="table-scroll">
-          <table class="report-table">
-            <thead>
-              <tr>
-                <th>Position</th>
-                <th>Tread (32nds)</th>
-                <th>PSI</th>
-                <th>Condition</th>
-                <th>Notes</th>
-                <th class="photo-print">Photo</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${tires.map(t => `
+        <div id="${bodyId}" style="display:none;">
+          <div class="table-scroll">
+            <table class="report-table">
+              <thead>
                 <tr>
-                  <td><strong>${t.pos}</strong> <span style="color:var(--muted);font-size:.8em;">${t.label||''}</span></td>
-                  <td>${t.tread ? t.tread + '/32"' : '<span style="color:var(--muted)">—</span>'}</td>
-                  <td>${t.psi ? t.psi + ' psi' : '<span style="color:var(--muted)">—</span>'}</td>
-                  <td>${condPill(t.cond)}</td>
-                  <td style="color:var(--slate);font-size:.82em;">${t.note || '—'}</td>
-                  <td class="photo-print">${t.photo_url ? `<img src="${t.photo_url}" crossorigin="anonymous" style="width:54px;height:54px;object-fit:cover;border-radius:6px;border:1px solid #ddd;display:block;">` : '<span style="color:var(--muted)">—</span>'}</td>
+                  <th>Position</th>
+                  <th>Tread (32nds)</th>
+                  <th>PSI</th>
+                  <th>Condition</th>
+                  <th>Notes</th>
+                  <th class="photo-print">Photo</th>
                 </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-        ${row.damage_severity || row.damage_notes ? `
-          <div style="padding:14px 18px;border-top:1px solid var(--line);background:#fffbf0;">
-            <div style="font-size:.75rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;">⚠️ Damage / Findings</div>
-            ${row.damage_severity ? `<span style="display:inline-block;padding:3px 12px;border-radius:999px;font-size:.82rem;font-weight:700;margin-bottom:8px;${
-              row.damage_severity==='Minor'   ? 'background:#dbeafe;color:#1d4ed8;' :
-              row.damage_severity==='Moderate'? 'background:#fef3c7;color:#92400e;' :
-                                                'background:#fee2e2;color:#991b1b;'
-            }">${row.damage_severity}</span>` : ''}
-            ${row.damage_notes ? `<div style="font-size:.88rem;color:var(--navy);line-height:1.5;">${row.damage_notes}</div>` : ''}
+              </thead>
+              <tbody>
+                ${tires.map(t => `
+                  <tr>
+                    <td><strong>${t.pos}</strong> <span style="color:var(--muted);font-size:.8em;">${t.label||''}</span></td>
+                    <td>${t.tread ? t.tread + '/32"' : '<span style="color:var(--muted)">—</span>'}</td>
+                    <td>${t.psi ? t.psi + ' psi' : '<span style="color:var(--muted)">—</span>'}</td>
+                    <td>${condPill(t.cond)}</td>
+                    <td style="color:var(--slate);font-size:.82em;">${t.note || '—'}</td>
+                    <td class="photo-print">${t.photo_url ? `<img src="${t.photo_url}" crossorigin="anonymous" style="width:54px;height:54px;object-fit:cover;border-radius:6px;border:1px solid #ddd;display:block;">` : '<span style="color:var(--muted)">—</span>'}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
           </div>
-        ` : ''}
-        ${row.photo_urls && row.photo_urls.length ? `
-          <div class="photo-print" style="padding:14px 18px;border-top:1px solid var(--line);">
-            <div style="font-size:.75rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;">Photos (${row.photo_urls.length})</div>
-            <div class="photo-row" style="display:flex;flex-wrap:wrap;gap:8px;">
-              ${row.photo_urls.map(url => `<img src="${url}" crossorigin="anonymous" style="height:90px;width:90px;object-fit:cover;border-radius:8px;border:1px solid #ddd;display:block;">`).join('')}
+          ${row.damage_severity || row.damage_notes ? `
+            <div style="padding:14px 18px;border-top:1px solid var(--line);background:#fffbf0;">
+              <div style="font-size:.75rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;">⚠️ Damage / Findings</div>
+              ${row.damage_severity ? `<span style="display:inline-block;padding:3px 12px;border-radius:999px;font-size:.82rem;font-weight:700;margin-bottom:8px;${
+                row.damage_severity==='Minor'   ? 'background:#dbeafe;color:#1d4ed8;' :
+                row.damage_severity==='Moderate'? 'background:#fef3c7;color:#92400e;' :
+                                                  'background:#fee2e2;color:#991b1b;'
+              }">${row.damage_severity}</span>` : ''}
+              ${row.damage_notes ? `<div style="font-size:.88rem;color:var(--navy);line-height:1.5;">${row.damage_notes}</div>` : ''}
             </div>
-          </div>
-        ` : ''}
+          ` : ''}
+          ${row.photo_urls && row.photo_urls.length ? `
+            <div class="photo-print" style="padding:14px 18px;border-top:1px solid var(--line);">
+              <div style="font-size:.75rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;">Photos (${row.photo_urls.length})</div>
+              <div class="photo-row" style="display:flex;flex-wrap:wrap;gap:8px;">
+                ${row.photo_urls.map(url => `<img src="${url}" crossorigin="anonymous" style="height:90px;width:90px;object-fit:cover;border-radius:8px;border:1px solid #ddd;display:block;">`).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
       </div>
     `;
   });
 
   container.innerHTML = html;
+}
+
+function toggleUnit(bodyId, arrowId){
+  const body  = document.getElementById(bodyId);
+  const arrow = document.getElementById(arrowId);
+  if(!body) return;
+  const open = body.style.display !== 'none';
+  body.style.display  = open ? 'none' : 'block';
+  if(arrow) arrow.style.transform = open ? 'rotate(0deg)' : 'rotate(180deg)';
 }
 
 async function deleteReport(id){
@@ -867,15 +889,26 @@ function switchTab(id, btn){
 
 // ── Print ──────────────────────────────────────────────────────────────────
 function printReport(){
+  // Expand all collapsed bodies so they appear in print
+  const bodies = Array.from(document.querySelectorAll('#reportContainer [id^="ru_body_"]'));
+  const wasHidden = bodies.map(b => b.style.display === 'none');
+  bodies.forEach(b => b.style.display = 'block');
+
   const imgs = Array.from(document.querySelectorAll('.photo-print img'));
-  if(imgs.length === 0){ window.print(); return; }
   const btn = document.querySelector('#tabReport .btn-outline');
   if(btn){ btn.textContent='Loading photos…'; btn.disabled=true; }
-  let loaded = 0;
+
   const done = () => {
     if(btn){ btn.textContent='Print / PDF'; btn.disabled=false; }
     window.print();
+    // Restore collapsed state after print dialog closes
+    setTimeout(() => {
+      bodies.forEach((b, i) => { if(wasHidden[i]) b.style.display = 'none'; });
+    }, 1000);
   };
+
+  if(imgs.length === 0){ done(); return; }
+  let loaded = 0;
   imgs.forEach(img => {
     if(img.complete && img.naturalWidth){ loaded++; if(loaded===imgs.length) done(); }
     else {
