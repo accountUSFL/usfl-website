@@ -293,6 +293,7 @@
             <option value="Other">Other</option>
           </select>
           <button class="btn btn-sm btn-outline" onclick="printReport()">Print / PDF</button>
+          <button id="deleteAllBtn" class="btn btn-sm no-print" onclick="deleteAllThisWeek()" style="display:none;background:none;border:1.5px solid var(--red);color:var(--red);font-weight:700;padding:6px 14px;border-radius:8px;cursor:pointer;font-size:.82rem;">🗑 Delete All This Week</button>
         </div>
       </div>
 
@@ -384,6 +385,9 @@ async function initApp(){
   renderTireForm();
   initWeek();
   loadReport();
+  // Show delete-all button only for admin
+  const btn = $('deleteAllBtn');
+  if(btn) btn.style.display = isAdmin ? 'inline-block' : 'none';
 }
 
 
@@ -857,6 +861,37 @@ function toggleUnit(bodyId, arrowId){
   const open = body.style.display !== 'none';
   body.style.display  = open ? 'none' : 'block';
   if(arrow) arrow.style.transform = open ? 'rotate(0deg)' : 'rotate(180deg)';
+}
+
+async function deleteAllThisWeek(){
+  if(!isAdmin) return;
+  const s = currentWeekStart.toISOString().slice(0,10);
+  const e = weekEnd(currentWeekStart).toISOString().slice(0,10);
+  const label = $('weekLabel').textContent;
+  if(!confirm(`Delete ALL reports for ${label}?\n\nThis will permanently remove every inspection for this week. This cannot be undone.`)) return;
+
+  // Fetch all rows for the week to get photo paths
+  const {data: rows} = await sb.from('equipment_tire_reports').select('id,photo_urls,tires').gte('report_date', s).lte('report_date', e);
+  if(rows && rows.length > 0){
+    const paths = [];
+    rows.forEach(row => {
+      (row.photo_urls || []).forEach(url => {
+        const match = url.match(/\/tire-report-photos\/(.+)$/);
+        if(match) paths.push(match[1]);
+      });
+      (row.tires || []).forEach(t => {
+        if(t.photo_url){
+          const match = t.photo_url.match(/\/tire-report-photos\/(.+)$/);
+          if(match) paths.push(match[1]);
+        }
+      });
+    });
+    if(paths.length > 0) await sb.storage.from('tire-report-photos').remove(paths);
+    const ids = rows.map(r => r.id);
+    const {error} = await sb.from('equipment_tire_reports').delete().in('id', ids);
+    if(error){ alert('Error deleting: ' + error.message); return; }
+  }
+  loadReport();
 }
 
 async function deleteReport(id){
