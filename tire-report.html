@@ -120,6 +120,7 @@
       -webkit-print-color-adjust:exact;print-color-adjust:exact;
     }
     .photo-print .photo-row{display:flex!important;flex-wrap:wrap!important;gap:8px!important;}
+    .photo-col img{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
     img{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   }
   .print-title{display:none;text-align:center;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid var(--navy);}
@@ -308,7 +309,7 @@ const SUPABASE_KEY = "sb_publishable_0GDzLGv4vzmat_vxv1lScQ_DT4wtsLa";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const TIRE_PIN  = "2026";
-const ADMIN_PIN = "1996";
+const ADMIN_PIN = "1969";
 let isAdmin = false;
 
 // ── Tire position definitions ──────────────────────────────────────────────
@@ -805,7 +806,7 @@ function renderReport(rows){
                   <th>PSI</th>
                   <th>Condition</th>
                   <th>Notes</th>
-                  <th class="photo-print">Photo</th>
+                  <th class="photo-col">Photo</th>
                 </tr>
               </thead>
               <tbody>
@@ -816,7 +817,7 @@ function renderReport(rows){
                     <td>${t.psi ? t.psi + ' psi' : '<span style="color:var(--muted)">—</span>'}</td>
                     <td>${condPill(t.cond)}</td>
                     <td style="color:var(--slate);font-size:.82em;">${t.note || '—'}</td>
-                    <td class="photo-print">${t.photo_url ? `<img src="${t.photo_url}" crossorigin="anonymous" style="width:54px;height:54px;object-fit:cover;border-radius:6px;border:1px solid #ddd;display:block;">` : '<span style="color:var(--muted)">—</span>'}</td>
+                    <td class="photo-col">${t.photo_url ? `<img src="${t.photo_url}" crossorigin="anonymous" style="width:54px;height:54px;object-fit:cover;border-radius:6px;border:1px solid #ddd;display:block;">` : '<span style="color:var(--muted)">—</span>'}</td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -894,7 +895,7 @@ function printReport(){
   const wasHidden = bodies.map(b => b.style.display === 'none');
   bodies.forEach(b => b.style.display = 'block');
 
-  const imgs = Array.from(document.querySelectorAll('.photo-print img'));
+  const imgs = Array.from(document.querySelectorAll('.photo-print img, .photo-col img'));
   const btn = document.querySelector('#tabReport .btn-outline');
   if(btn){ btn.textContent='Loading photos…'; btn.disabled=true; }
 
