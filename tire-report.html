@@ -307,7 +307,9 @@ const SUPABASE_URL = "https://zddpivuekcxkltmdvksk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_0GDzLGv4vzmat_vxv1lScQ_DT4wtsLa";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const TIRE_PIN = "2026";
+const TIRE_PIN  = "2026";
+const ADMIN_PIN = "1969";
+let isAdmin = false;
 
 // ── Tire position definitions ──────────────────────────────────────────────
 const TRUCK_AXLES = [
@@ -354,13 +356,15 @@ $('pinForm').addEventListener('submit', e => {
   const name = $('techName').value.trim();
   const pin  = $('pinInput').value.trim();
   if(!name){ $('techName').focus(); return; }
-  if(pin !== TIRE_PIN){
+  if(pin !== TIRE_PIN && pin !== ADMIN_PIN){
     $('pinErr').style.display='block';
     $('pinInput').value='';
     return;
   }
+  isAdmin = (pin === ADMIN_PIN);
   currentTech = name;
   sessionStorage.setItem('tireTech', name);
+  sessionStorage.setItem('tireAdmin', isAdmin ? '1' : '');
   $('pinScreen').style.display='none';
   $('app').style.display='block';
   $('logoutBtn').style.display='block';
@@ -427,6 +431,14 @@ function renderTireForm(){
                 <div class="tf-label">Notes</div>
                 <input class="tf-input" type="text" id="note_${t.pos}" placeholder="optional">
               </div>
+              <div style="margin-top:6px;">
+                <input type="file" accept="image/*" capture="environment" id="tpInput_${t.pos}" style="display:none" onchange="handleTirePhoto(this,'${t.pos}')">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <button type="button" onclick="document.getElementById('tpInput_${t.pos}').click()" style="font-size:.75rem;padding:5px 10px;border:1.5px dashed var(--line);border-radius:8px;background:#fafafa;color:var(--slate);cursor:pointer;" id="tp_label_${t.pos}">📷 Add Photo</button>
+                  <img id="tp_thumb_${t.pos}" src="" alt="" style="display:none;width:44px;height:44px;object-fit:cover;border-radius:6px;border:1px solid var(--line);">
+                  <button type="button" onclick="removeTirePhoto('${t.pos}')" style="display:none;font-size:.7rem;color:var(--red);background:none;border:none;cursor:pointer;" id="tp_remove_${t.pos}">✕</button>
+                </div>
+              </div>
             </div>
           </div>
         `).join('')}
@@ -461,6 +473,8 @@ function collectTireData(){
 
 // ── Photos ─────────────────────────────────────────────────────────────────
 let selectedPhotos = [];
+// Per-tire photos: map of pos → {file, dataUrl}
+let tirePhotos = {};
 
 function handlePhotoSelect(e){
   const files = Array.from(e.target.files || []);
@@ -508,6 +522,50 @@ async function uploadPhotos(unit, date){
   return urls;
 }
 
+async function uploadTirePhotos(unit, date){
+  const result = {};
+  for(const pos of Object.keys(tirePhotos)){
+    const p = tirePhotos[pos];
+    const ext = p.file.name.split('.').pop() || 'jpg';
+    const path = `${date}/${unit}/tire_${pos}_${Date.now()}.${ext}`;
+    const {error} = await sb.storage
+      .from('tire-report-photos')
+      .upload(path, p.file, {contentType: p.file.type, upsert: true});
+    if(!error){
+      const {data: pub} = sb.storage.from('tire-report-photos').getPublicUrl(path);
+      result[pos] = pub.publicUrl;
+    }
+  }
+  return result;
+}
+
+function handleTirePhoto(input, pos){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    tirePhotos[pos] = {file, dataUrl: ev.target.result};
+    const thumb  = document.getElementById('tp_thumb_'  + pos);
+    const label  = document.getElementById('tp_label_'  + pos);
+    const remove = document.getElementById('tp_remove_' + pos);
+    if(thumb) { thumb.src = ev.target.result; thumb.style.display = 'block'; }
+    if(label) { label.textContent = '✓ Photo'; }
+    if(remove){ remove.style.display = 'inline'; }
+  };
+  reader.readAsDataURL(file);
+  input.value = '';
+}
+
+function removeTirePhoto(pos){
+  delete tirePhotos[pos];
+  const thumb  = document.getElementById('tp_thumb_'  + pos);
+  const label  = document.getElementById('tp_label_'  + pos);
+  const remove = document.getElementById('tp_remove_' + pos);
+  if(thumb) { thumb.src = ''; thumb.style.display = 'none'; }
+  if(label) { label.textContent = '📷 Add Photo'; }
+  if(remove){ remove.style.display = 'none'; }
+}
+
 let selectedSeverity = '';
 
 function setSeverity(sev){
@@ -537,6 +595,7 @@ function clearForm(){
   selectedSeverity = '';
   setSeverity('');
   selectedPhotos = [];
+  tirePhotos = {};
   renderPhotoThumbs();
   renderTireForm();
   $('submitErr').style.display='none';
@@ -567,12 +626,20 @@ async function submitReport(){
   btn.textContent = 'Saving…';
 
   try {
-    // Upload photos first
+    // Upload general + tire-specific photos
     let photoUrls = [];
-    if(selectedPhotos.length > 0){
+    let tirePhotoUrls = {};
+    if(selectedPhotos.length > 0 || Object.keys(tirePhotos).length > 0){
       btn.textContent = 'Uploading photos…';
-      photoUrls = await uploadPhotos(unit, date);
+      if(selectedPhotos.length > 0) photoUrls = await uploadPhotos(unit, date);
+      if(Object.keys(tirePhotos).length > 0) tirePhotoUrls = await uploadTirePhotos(unit, date);
     }
+
+    // Attach individual tire photo URLs into the tires array
+    const tiresWithPhotos = tires.map(t => ({
+      ...t,
+      photo_url: tirePhotoUrls[t.pos] || null,
+    }));
 
     const {error} = await sb.from('equipment_tire_reports').insert({
       report_date:      date,
@@ -581,7 +648,7 @@ async function submitReport(){
       company:          company || null,
       mileage:          mileage || null,
       submitted_by:     currentTech,
-      tires:            tires,
+      tires:            tiresWithPhotos,
       photo_urls:       photoUrls.length ? photoUrls : null,
       damage_severity:  selectedSeverity || null,
       damage_notes:     damageNotes || null,
@@ -707,11 +774,14 @@ function renderReport(rows){
             <span class="unit-name">Unit ${row.unit_number}</span>
             <span style="margin-left:10px;font-size:.78rem;background:var(--navy);color:#fff;padding:2px 8px;border-radius:999px;">${row.unit_type==='trailer'?'Trailer':'Truck'}</span>
           </div>
-          <div class="unit-meta">
-            ${formatDate(row.report_date)} &nbsp;·&nbsp;
-            By: ${row.submitted_by || '—'}
-            ${row.mileage ? ' &nbsp;·&nbsp; ' + Number(row.mileage).toLocaleString() + ' mi' : ''}
-            ${row.company ? ` &nbsp;·&nbsp; <span style="background:#e8f0fe;color:#1a56db;padding:1px 7px;border-radius:999px;font-weight:700;">${row.company}</span>` : ''}
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div class="unit-meta">
+              ${formatDate(row.report_date)} &nbsp;·&nbsp;
+              By: ${row.submitted_by || '—'}
+              ${row.mileage ? ' &nbsp;·&nbsp; ' + Number(row.mileage).toLocaleString() + ' mi' : ''}
+              ${row.company ? ` &nbsp;·&nbsp; <span style="background:#e8f0fe;color:#1a56db;padding:1px 7px;border-radius:999px;font-weight:700;">${row.company}</span>` : ''}
+            </div>
+            ${isAdmin ? `<button onclick="deleteReport('${row.id}')" style="background:none;border:1.5px solid var(--red);color:var(--red);font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:8px;cursor:pointer;" class="no-print">🗑 Delete</button>` : ''}
           </div>
         </div>
         <div class="table-scroll">
@@ -723,6 +793,7 @@ function renderReport(rows){
                 <th>PSI</th>
                 <th>Condition</th>
                 <th>Notes</th>
+                <th class="photo-print">Photo</th>
               </tr>
             </thead>
             <tbody>
@@ -733,6 +804,7 @@ function renderReport(rows){
                   <td>${t.psi ? t.psi + ' psi' : '<span style="color:var(--muted)">—</span>'}</td>
                   <td>${condPill(t.cond)}</td>
                   <td style="color:var(--slate);font-size:.82em;">${t.note || '—'}</td>
+                  <td class="photo-print">${t.photo_url ? `<img src="${t.photo_url}" crossorigin="anonymous" style="width:54px;height:54px;object-fit:cover;border-radius:6px;border:1px solid #ddd;display:block;">` : '<span style="color:var(--muted)">—</span>'}</td>
                 </tr>
               `).join('')}
             </tbody>
@@ -762,6 +834,14 @@ function renderReport(rows){
   });
 
   container.innerHTML = html;
+}
+
+async function deleteReport(id){
+  if(!isAdmin) return;
+  if(!confirm('Delete this inspection report? This cannot be undone.')) return;
+  const {error} = await sb.from('equipment_tire_reports').delete().eq('id', id);
+  if(error){ alert('Error deleting: ' + error.message); return; }
+  loadReport();
 }
 
 function condPill(cond){
@@ -809,6 +889,7 @@ function printReport(){
 const saved = sessionStorage.getItem('tireTech');
 if(saved){
   currentTech = saved;
+  isAdmin = sessionStorage.getItem('tireAdmin') === '1';
   $('pinScreen').style.display = 'none';
   $('app').style.display = 'block';
   $('logoutBtn').style.display = 'block';
