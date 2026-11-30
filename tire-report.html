@@ -862,6 +862,31 @@ function toggleUnit(bodyId, arrowId){
 async function deleteReport(id){
   if(!isAdmin) return;
   if(!confirm('Delete this inspection report? This cannot be undone.')) return;
+
+  // Fetch the row first so we can delete its photos from storage
+  const {data: row} = await sb.from('equipment_tire_reports').select('photo_urls,tires').eq('id', id).single();
+
+  // Collect all storage paths to remove
+  const paths = [];
+  if(row){
+    // General photos
+    (row.photo_urls || []).forEach(url => {
+      const match = url.match(/\/tire-report-photos\/(.+)$/);
+      if(match) paths.push(match[1]);
+    });
+    // Per-tire photos
+    (row.tires || []).forEach(t => {
+      if(t.photo_url){
+        const match = t.photo_url.match(/\/tire-report-photos\/(.+)$/);
+        if(match) paths.push(match[1]);
+      }
+    });
+    // Delete from storage (ignore errors — row delete is what matters)
+    if(paths.length > 0){
+      await sb.storage.from('tire-report-photos').remove(paths);
+    }
+  }
+
   const {error} = await sb.from('equipment_tire_reports').delete().eq('id', id);
   if(error){ alert('Error deleting: ' + error.message); return; }
   loadReport();
